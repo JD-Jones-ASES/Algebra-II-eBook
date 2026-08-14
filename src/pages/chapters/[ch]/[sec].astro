@@ -1,0 +1,72 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { chapters, neighbors } from "../../../lib/curriculum";
+import { tex } from "../../../lib/katex";
+import { withBase } from "../../../lib/withBase";
+import LabHost from "../../../islands/labs/LabHost.svelte";
+import Checkpoint from "../../../islands/Checkpoint.svelte";
+import Drill from "../../../islands/Drill.svelte";
+import MarkDone from "../../../islands/MarkDone.svelte";
+import "katex/dist/katex.min.css";
+
+export function getStaticPaths() {
+  return chapters.flatMap((c) =>
+    c.sections.map((s) => ({ params: { ch: c.slug, sec: s.id } })),
+  );
+}
+
+const { ch, sec } = Astro.params;
+const chapter = chapters.find((c) => c.slug === ch)!;
+const section = chapter.sections.find((s) => s.id === sec)!;
+const { prev, next } = neighbors(section.id);
+---
+<Base title={`§${section.id} ${section.title}`} description={section.why}>
+  <p class="kicker">Chapter {chapter.n} · {chapter.title}</p>
+  <h1>§{section.id} {section.title}</h1>
+  <p class="badge book">{section.bookCue}</p>
+  <p class="lede">{section.why}</p>
+
+  <h2>Key ideas</h2>
+  <p class="faint">Names from the book — not a reprint. Open the matching boxes on paper for the full statement.</p>
+  {section.ideas.map((idea) => (
+    <div class={`idea ${idea.kind}`}>
+      <h3>{idea.title}</h3>
+      <p style="margin:0">{idea.text}</p>
+      {idea.tex && <div set:html={tex(idea.tex, true)} />}
+    </div>
+  ))}
+
+  <h2>Lab</h2>
+  <p class="muted">{section.labPrompt}</p>
+  <LabHost id={section.lab} client:visible />
+
+  <h2>Checkpoints</h2>
+  {section.checkpoints.map((item) => (
+    <Checkpoint item={item} client:visible />
+  ))}
+
+  <h2>Generated practice</h2>
+  <p class="muted">Same skill, new numbers. Equivalent answers count.</p>
+  <Drill packId={section.pack} client:visible />
+
+  <p style="margin-top:1.5rem">
+    <MarkDone id={section.id} client:load />
+  </p>
+
+  <nav class="sec-nav">
+    <div>
+      {prev ? (
+        <a href={withBase(`chapters/${String(prev.ch).padStart(2, "0")}/${prev.id}/`)}>← §{prev.id} {prev.title}</a>
+      ) : (
+        <a href={withBase("chapters/")}>← All chapters</a>
+      )}
+    </div>
+    <div>
+      {next ? (
+        <a href={withBase(`chapters/${String(next.ch).padStart(2, "0")}/${next.id}/`)}>§{next.id} {next.title} →</a>
+      ) : (
+        <a href={withBase("chapters/")}>Outline →</a>
+      )}
+    </div>
+  </nav>
+</Base>

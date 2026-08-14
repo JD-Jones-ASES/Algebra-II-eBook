@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro";
+import { packs } from "../../lib/packs";
+import Drill from "../../islands/Drill.svelte";
+import { withBase } from "../../lib/withBase";
+
+export function getStaticPaths() {
+  return packs.map((p) => ({ params: { pack: p.id } }));
+}
+
+const { pack: id } = Astro.params;
+const pack = packs.find((p) => p.id === id)!;
+---
+<Base title={pack.title}>
+  <p class="kicker">{pack.band}</p>
+  <h1>{pack.title}</h1>
+  <p class="lede">{pack.blurb}</p>
+  <Drill packId={pack.id} client:load />
+  <p style="margin-top:1.2rem"><a href={withBase("practice/")}>← All packs</a></p>
+</Base>

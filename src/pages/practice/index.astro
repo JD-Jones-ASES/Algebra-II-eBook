@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+import { packs } from "../../lib/packs";
+import { withBase } from "../../lib/withBase";
+
+const bands = [...new Set(packs.map((p) => p.band))];
+---
+<Base title="Practice">
+  <p class="kicker">Drills</p>
+  <h1>Given n−1 facts, find the rest</h1>
+  <p class="lede">
+    The same idea as FactForge, aimed at this book. Packs generate fresh items on the device and
+    grade exactly over rationals where they can. No account; streaks live in this browser.
+  </p>
+  {bands.map((band) => (
+    <section style="margin:1.6rem 0">
+      <h2>{band}</h2>
+      <div class="grid cols-2">
+        {packs.filter((p) => p.band === band).map((p) => (
+          <a class="card ch-card" href={withBase(`practice/${p.id}/`)}>
+            <h3 style="margin:0.15rem 0">{p.title}</h3>
+            <p class="muted" style="margin:0">{p.blurb}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>

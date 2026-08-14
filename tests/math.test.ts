@@ -1,0 +1,76 @@
+import { describe, expect, it } from "vitest";
+import {
+  reduce,
+  parseNumber,
+  eqF,
+  gradeExact,
+  gradeInterval,
+  fmtComplex,
+  mulberry32,
+  irand,
+} from "../src/lib/math";
+import { packs, gradeItem } from "../src/lib/packs";
+import { chapters, allSections, SECTION_COUNT } from "../src/lib/curriculum";
+
+describe("fractions", () => {
+  it("reduces and compares", () => {
+    expect(reduce(2, 4)).toEqual({ n: 1, d: 2 });
+    expect(eqF(reduce(-2, -4), reduce(1, 2))).toBe(true);
+    expect(parseNumber("3/6")).toEqual({ n: 1, d: 2 });
+    expect(parseNumber("0.5")).toEqual({ n: 1, d: 2 });
+  });
+
+  it("grades equivalent exact answers", () => {
+    expect(gradeExact("1/2", "0.5")).toBe(true);
+    expect(gradeExact("4", ["4", "4.0"])).toBe(true);
+    expect(gradeExact("3", "2")).toBe(false);
+  });
+
+  it("grades intervals", () => {
+    expect(gradeInterval("[-2, 5)", "[-2,5)")).toBe(true);
+    expect(gradeInterval("(-infty, 3]", "(-infty,3]")).toBe(true);
+    expect(gradeInterval("R", "(-infty,infty)")).toBe(true);
+    expect(gradeInterval("(0,1)", "[0,1]")).toBe(false);
+  });
+
+  it("formats complexes", () => {
+    expect(fmtComplex(3, -2)).toBe("3-2i");
+    expect(fmtComplex(0, 1)).toBe("i");
+  });
+});
+
+describe("curriculum", () => {
+  it("has nine chapters and 51 sections", () => {
+    expect(chapters).toHaveLength(9);
+    expect(SECTION_COUNT).toBe(51);
+    expect(allSections()).toHaveLength(51);
+  });
+
+  it("uses Dolciani ids", () => {
+    expect(allSections()[0]!.id).toBe("1-1");
+    expect(allSections().at(-1)!.id).toBe("9-4");
+  });
+});
+
+describe("packs", () => {
+  it("every pack generates a gradeable item", () => {
+    for (const pack of packs) {
+      const rng = mulberry32(42);
+      const item = pack.generate(rng);
+      expect(item.prompt.length).toBeGreaterThan(3);
+      const accept = Array.isArray(item.accept) ? item.accept[0]! : item.accept;
+      expect(gradeItem(accept, item)).toBe(true);
+    }
+  });
+
+  it("linear pack is consistent", () => {
+    const pack = packs.find((p) => p.id === "linear-eq")!;
+    const item = pack.generate(mulberry32(7));
+    const wrong = "99999";
+    expect(gradeItem(wrong, item)).toBe(false);
+  });
+
+  it("rng is deterministic", () => {
+    expect(irand(mulberry32(1), 0, 10)).toBe(irand(mulberry32(1), 0, 10));
+  });
+});

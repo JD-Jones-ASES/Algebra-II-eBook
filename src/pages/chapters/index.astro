@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import { chapters } from "../../lib/curriculum";
+import { withBase } from "../../lib/withBase";
+---
+<Base title="Chapters">
+  <p class="kicker">Outline</p>
+  <h1>The same spine as the book</h1>
+  <p class="lede">Dolciani numbering: section 1-1, 1-2, … 9-4. Open a chapter, then a section. Keep the paper copy on the matching page.</p>
+  {chapters.map((ch) => (
+    <section style="margin:2rem 0">
+      <h2><a href={withBase(`chapters/${ch.slug}/`)}>Chapter {ch.n}: {ch.title}</a></h2>
+      <p class="muted">{ch.blurb}</p>
+      <ol style="padding-left:1.2rem">
+        {ch.sections.map((s) => (
+          <li>
+            <a href={withBase(`chapters/${ch.slug}/${s.id}/`)}>§{s.id} {s.title}</a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</Base>

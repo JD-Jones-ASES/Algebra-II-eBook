@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import LabHost from "../../islands/labs/LabHost.svelte";
+import type { LabId } from "../../lib/curriculum";
+
+const labs: { id: LabId; title: string; blurb: string }[] = [
+  { id: "number-line", title: "Number line", blurb: "Intervals, unions, intersections, open vs closed." },
+  { id: "linear", title: "Linear studio", blurb: "Slope, intercept, two-line systems." },
+  { id: "quadratic", title: "Quadratic studio", blurb: "a, b, c, vertex, discriminant." },
+  { id: "complex", title: "Complex plane", blurb: "Add and multiply a+bi as vectors." },
+  { id: "function", title: "Function families", blurb: "Absolute value, roots, powers, piecewise." },
+  { id: "polynomial", title: "Polynomial studio", blurb: "Zeros, multiplicity, leading coefficient." },
+  { id: "rational", title: "Rational studio", blurb: "Poles, holes, horizontal asymptotes." },
+  { id: "explog", title: "Exp / log studio", blurb: "Base, inverse, y = x reflection." },
+  { id: "transform", title: "Transform studio", blurb: "Shifts, stretches, reflections on a parent." },
+  { id: "conic", title: "Conic studio", blurb: "Circle, ellipse, hyperbola, parabola." },
+];
+---
+<Base title="Labs">
+  <p class="kicker">Instruments</p>
+  <h1>Ten desks, no server</h1>
+  <p class="lede">Each section embeds one of these. Here they sit together so you can wander.</p>
+  {labs.map((lab) => (
+    <section style="margin:2rem 0">
+      <h2>{lab.title}</h2>
+      <p class="muted">{lab.blurb}</p>
+      <LabHost id={lab.id} client:visible />
+    </section>
+  ))}
+</Base>
