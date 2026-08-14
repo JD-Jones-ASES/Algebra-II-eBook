@@ -176,8 +176,23 @@ describe("hyperbola drill", () => {
         expect(gradeItem("3/2", item)).toBe(false);
         expect(gradeItem("6", item)).toBe(false);
       }
+      if (item.prompt.includes("{25}") && item.prompt.includes("{16}")) {
+        expect(gradeItem("4/5", item)).toBe(true);
+        expect(item.hint).toMatch(/a=5/);
+        expect(item.hint).toMatch(/b=4/);
+        expect(item.hint).not.toMatch(/a=6/);
+      }
     }
     expect(found3616).toBe(true);
+  });
+
+  it("same seed always yields the same item and hint", () => {
+    const pack = getPack("hyperbolas")!;
+    const a = pack.generate(mulberry32(12345));
+    const b = pack.generate(mulberry32(12345));
+    expect(a.prompt).toBe(b.prompt);
+    expect(a.hint).toBe(b.hint);
+    expect(a.accept).toEqual(b.accept);
   });
 });
 

@@ -45,7 +45,11 @@ const { prev, next } = neighbors(section.id);
 
   <h2>Generated practice</h2>
   <p class="muted">Same skill, new numbers. Equivalent answers count.</p>
-  <Drill packId={section.pack} client:visible />
+  <Drill packId={section.pack} client:only="svelte">
+    <div class="card" slot="fallback">
+      <p class="muted">Choosing a problem…</p>
+    </div>
+  </Drill>
 
   <p style="margin-top:1.5rem">
     <MarkDone id={section.id} client:load />

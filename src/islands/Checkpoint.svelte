@@ -33,9 +33,7 @@
     <p class="ok">Correct.</p>
   {:else if result === false}
     <p class="bad">
-      Not yet.{#if item.hint}
-        {@html renderProse(item.hint)}
-      {/if}
+      Not yet.{#if item.hint}{" "}{@html renderProse(item.hint)}{/if}
     </p>
   {/if}
 </div>

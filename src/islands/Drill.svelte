@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import { mulberry32 } from "../lib/math";
   import { getPack, gradeItem, type Item } from "../lib/packs";
   import { recordDrill } from "../lib/progress";
@@ -7,21 +8,31 @@
   let { packId }: { packId: string } = $props();
   const pack = getPack(packId);
 
-  let seed = $state(Math.floor(Math.random() * 1e9));
-  let item = $state<Item | null>(pack ? pack.generate(mulberry32(seed)) : null);
+  // Generate only after mount. Math.random() at init SSRs one item and hydrates
+  // another, so the prompt and the graded item can disagree.
+  let seed = $state(0);
+  let item = $state<Item | null>(null);
   let value = $state("");
   let result = $state<null | boolean>(null);
   let streak = $state(0);
   let seen = $state(0);
   let right = $state(0);
 
-  function next() {
+  function roll(nextSeed: number) {
     if (!pack) return;
-    seed += 1;
+    seed = nextSeed;
     item = pack.generate(mulberry32(seed));
     value = "";
     result = null;
   }
+
+  function next() {
+    roll(seed + 1);
+  }
+
+  onMount(() => {
+    roll(Math.floor(Math.random() * 1e9));
+  });
 
   function check() {
     if (!item || !pack) return;
@@ -42,7 +53,6 @@
 {:else}
   <div class="card">
     <div class="kicker">{pack.band} · {pack.title}</div>
-    <p class="muted">{@html renderProse(pack.blurb)}</p>
     {#if item}
       <p style="font-size:1.15rem;margin:0.8rem 0">{@html renderProse(item.prompt)}</p>
       <form
@@ -59,14 +69,12 @@
         <button class="btn" type="button" onclick={next} style="margin-left:0.3rem">Skip</button>
       </form>
       {#if result === true}
-        <p class="ok">Yes.{#if item.explain} {@html renderProse(item.explain)}{/if}</p>
+        <p class="ok">Yes.{#if item.explain}{" "}{@html renderProse(item.explain)}{/if}</p>
       {:else if result === false}
-        <p class="bad">
-          Not yet.{#if item.hint}
-            {@html renderProse(item.hint)}
-          {/if}
-        </p>
+        <p class="bad">Not yet.{#if item.hint}{" "}{@html renderProse(item.hint)}{/if}</p>
       {/if}
+    {:else}
+      <p class="muted">Choosing a problem…</p>
     {/if}
     <p class="faint" style="margin-bottom:0">
       Streak {streak} · {right}/{seen || "0"} this session. Enter checks; Enter again advances.

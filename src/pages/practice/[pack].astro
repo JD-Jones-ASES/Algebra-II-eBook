@@ -16,6 +16,10 @@ const pack = packs.find((p) => p.id === id)!;
   <p class="kicker">{pack.band}</p>
   <h1>{pack.title}</h1>
   <p class="lede" set:html={renderProse(pack.blurb)} />
-  <Drill packId={pack.id} client:load />
+  <Drill packId={pack.id} client:only="svelte">
+    <div class="card" slot="fallback">
+      <p class="muted">Choosing a problem…</p>
+    </div>
+  </Drill>
   <p style="margin-top:1.2rem"><a href={withBase("practice/")}>← All packs</a></p>
 </Base>

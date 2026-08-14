@@ -1278,7 +1278,7 @@ function slopeAnswers(rise: number, run: number): string[] {
 const hyperbolas: Pack = {
   id: "hyperbolas",
   title: "Hyperbolas",
-  blurb: "Positive slope of an asymptote of $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$.",
+  blurb: "Find the positive slope of an asymptote.",
   band: "Ch 9",
   generate(rng) {
     const pair = pick(rng, [
