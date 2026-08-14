@@ -1268,10 +1268,17 @@ const ellipses: Pack = {
   },
 };
 
+function slopeAnswers(rise: number, run: number): string[] {
+  const reduced = frac(rise, run);
+  const raw = `${rise}/${run}`;
+  const nice = fmtF(reduced);
+  return [...new Set([nice, raw, `+${nice}`, `+${raw}`])];
+}
+
 const hyperbolas: Pack = {
   id: "hyperbolas",
   title: "Hyperbolas",
-  blurb: "$a$, a vertex, or an asymptote slope for $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$.",
+  blurb: "Positive slope of an asymptote of $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$.",
   band: "Ch 9",
   generate(rng) {
     const pair = pick(rng, [
@@ -1281,43 +1288,17 @@ const hyperbolas: Pack = {
       [5, 4],
       [6, 2],
       [6, 4],
+      [8, 6],
     ] as const);
     const a = pair[0];
     const b = pair[1];
-    const eq = `\\dfrac{x^2}{${a * a}}-\\dfrac{y^2}{${b * b}}=1`;
-    const slope = frac(b, a);
-    const slopeAccept = [fmtF(slope), `${b}/${a}`].filter((v, i, arr) => arr.indexOf(v) === i);
-    const mode = pick(rng, ["a", "b", "slope", "vertex"] as const);
-    if (mode === "a") {
-      return {
-        prompt: `$a$ in $${eq}$?`,
-        accept: [String(a)],
-        kind: "exact",
-        hint: "$a^2$ is the denominator under $x^2$.",
-      };
-    }
-    if (mode === "b") {
-      return {
-        prompt: `$b$ in $${eq}$?`,
-        accept: [String(b)],
-        kind: "exact",
-        hint: "$b^2$ is the denominator under $y^2$.",
-      };
-    }
-    if (mode === "vertex") {
-      return {
-        prompt: `Right-hand vertex of $${eq}$. $x=$`,
-        accept: [String(a)],
-        kind: "exact",
-        hint: "Vertices are $(\\pm a,0)$.",
-      };
-    }
+    const reduced = fmtF(frac(b, a));
     return {
-      prompt: `Positive slope of an asymptote of $${eq}$.`,
-      accept: slopeAccept,
+      prompt: `$$\\dfrac{x^2}{${a * a}}-\\dfrac{y^2}{${b * b}}=1$$\nPositive slope of an asymptote.`,
+      accept: slopeAnswers(b, a),
       kind: "exact",
-      hint: `$a=${a}$, $b=${b}$. Asymptotes are $y=\\pm\\dfrac{b}{a}x$.`,
-      explain: `$\\dfrac{b}{a}=\\dfrac{${b}}{${a}}=${fmtF(slope)}$.`,
+      hint: `$a=${a}$ and $b=${b}$, so the slopes are $\\pm\\dfrac{${b}}{${a}}$.`,
+      explain: `$\\dfrac{${b}}{${a}}=${reduced}$.`,
     };
   },
 };

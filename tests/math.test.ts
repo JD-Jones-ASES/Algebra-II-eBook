@@ -160,21 +160,24 @@ describe("hyperbola drill", () => {
     expect(item.prompt).not.toMatch(/that is|from /i);
   });
 
-  it("generates the 36/16 slope item with those accepts", () => {
+  it("every hyperbola item is a slope question, and 36/16 accepts 2/3 and 4/6", () => {
     const pack = getPack("hyperbolas")!;
-    let found = false;
-    for (let seed = 0; seed < 200; seed++) {
+    let found3616 = false;
+    for (let seed = 0; seed < 300; seed++) {
       const item = pack.generate(mulberry32(seed));
-      if (!item.prompt.includes("36") || !item.prompt.includes("16")) continue;
-      if (!/slope/i.test(item.prompt)) continue;
-      found = true;
-      expect(item.prompt).not.toMatch(/that is|b\/a/);
-      expect(gradeItem("2/3", item)).toBe(true);
-      expect(gradeItem("4/6", item)).toBe(true);
-      expect(gradeItem("3/2", item)).toBe(false);
-      break;
+      expect(item.prompt).toMatch(/Positive slope of an asymptote/);
+      expect(item.prompt).not.toMatch(/\$a\$ in|\$b\$ in|vertex/i);
+      const accept = Array.isArray(item.accept) ? item.accept[0]! : item.accept;
+      expect(gradeItem(accept, item)).toBe(true);
+      if (item.prompt.includes("{36}") && item.prompt.includes("{16}")) {
+        found3616 = true;
+        expect(gradeItem("2/3", item)).toBe(true);
+        expect(gradeItem("4/6", item)).toBe(true);
+        expect(gradeItem("3/2", item)).toBe(false);
+        expect(gradeItem("6", item)).toBe(false);
+      }
     }
-    expect(found).toBe(true);
+    expect(found3616).toBe(true);
   });
 });
 
