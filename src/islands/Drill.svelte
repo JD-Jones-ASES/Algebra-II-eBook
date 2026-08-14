@@ -2,6 +2,7 @@
   import { mulberry32 } from "../lib/math";
   import { getPack, gradeItem, type Item } from "../lib/packs";
   import { recordDrill } from "../lib/progress";
+  import { renderProse } from "../lib/katex";
 
   let { packId }: { packId: string } = $props();
   const pack = getPack(packId);
@@ -41,9 +42,9 @@
 {:else}
   <div class="card">
     <div class="kicker">{pack.band} · {pack.title}</div>
-    <p class="muted">{pack.blurb}</p>
+    <p class="muted">{@html renderProse(pack.blurb)}</p>
     {#if item}
-      <p style="font-size:1.15rem;margin:0.8rem 0">{item.prompt}</p>
+      <p style="font-size:1.15rem;margin:0.8rem 0">{@html renderProse(item.prompt)}</p>
       <form
         onsubmit={(e) => {
           e.preventDefault();
@@ -58,11 +59,11 @@
         <button class="btn" type="button" onclick={next} style="margin-left:0.3rem">Skip</button>
       </form>
       {#if result === true}
-        <p class="ok">Yes.{#if item.explain} {item.explain}{/if}</p>
+        <p class="ok">Yes.{#if item.explain} {@html renderProse(item.explain)}{/if}</p>
       {:else if result === false}
         <p class="bad">
           Not yet.{#if item.hint}
-            {item.hint}
+            {@html renderProse(item.hint)}
           {/if}
         </p>
       {/if}

@@ -2,6 +2,7 @@
 import Base from "../../../layouts/Base.astro";
 import { chapters } from "../../../lib/curriculum";
 import { withBase } from "../../../lib/withBase";
+import { renderProse } from "../../../lib/katex";
 
 export function getStaticPaths() {
   return chapters.map((c) => ({ params: { ch: c.slug } }));
@@ -13,13 +14,13 @@ const chapter = chapters.find((c) => c.slug === ch)!;
 <Base title={`Chapter ${chapter.n}: ${chapter.title}`}>
   <p class="kicker">Chapter {chapter.n}</p>
   <h1>{chapter.title}</h1>
-  <p class="lede">{chapter.blurb}</p>
+  <p class="lede" set:html={renderProse(chapter.blurb)} />
   <div class="grid cols-2">
     {chapter.sections.map((s) => (
       <a class="card ch-card" href={withBase(`chapters/${chapter.slug}/${s.id}/`)} style={`--ch-color:${chapter.color}`}>
         <div class="num">§{s.id}</div>
         <h3 style="margin:0.2rem 0">{s.title}</h3>
-        <p class="muted" style="margin:0">{s.why}</p>
+        <p class="muted" style="margin:0" set:html={renderProse(s.why)} />
       </a>
     ))}
   </div>

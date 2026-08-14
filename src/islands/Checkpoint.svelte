@@ -1,6 +1,7 @@
 <script lang="ts">
   import { gradeExact, gradeInterval, normalizePlain } from "../lib/math";
   import type { Checkpoint } from "../lib/curriculum";
+  import { renderProse } from "../lib/katex";
 
   let { item }: { item: Checkpoint } = $props();
   let value = $state("");
@@ -18,7 +19,7 @@
 </script>
 
 <div class="card" style="margin:0.7rem 0">
-  <p style="margin-top:0">{item.prompt}</p>
+  <p style="margin-top:0">{@html renderProse(item.prompt)}</p>
   <form
     onsubmit={(e) => {
       e.preventDefault();
@@ -33,7 +34,7 @@
   {:else if result === false}
     <p class="bad">
       Not yet.{#if item.hint}
-        {item.hint}
+        {@html renderProse(item.hint)}
       {/if}
     </p>
   {/if}

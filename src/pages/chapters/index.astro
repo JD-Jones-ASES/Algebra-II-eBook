@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import { chapters } from "../../lib/curriculum";
 import { withBase } from "../../lib/withBase";
+import { renderProse } from "../../lib/katex";
 ---
 <Base title="Chapters">
   <p class="kicker">Outline</p>
@@ -10,7 +11,7 @@ import { withBase } from "../../lib/withBase";
   {chapters.map((ch) => (
     <section style="margin:2rem 0">
       <h2><a href={withBase(`chapters/${ch.slug}/`)}>Chapter {ch.n}: {ch.title}</a></h2>
-      <p class="muted">{ch.blurb}</p>
+      <p class="muted" set:html={renderProse(ch.blurb)} />
       <ol style="padding-left:1.2rem">
         {ch.sections.map((s) => (
           <li>

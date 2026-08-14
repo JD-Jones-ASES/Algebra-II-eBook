@@ -171,6 +171,9 @@ input[type="text"], input[type="search"] {
 input:focus { outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent); }
 
 .katex-display { margin: 0.45rem 0; overflow-x: auto; overflow-y: hidden; }
+p .katex, li .katex, .lede .katex, .muted .katex, .idea .katex, .badge .katex {
+  font-size: 1.05em;
+}
 .sec-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .sec-nav a { color: var(--ink-2); }
 

@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import { chapters, SECTION_COUNT } from "../lib/curriculum";
 import { packs } from "../lib/packs";
 import { withBase } from "../lib/withBase";
+import { renderProse } from "../lib/katex";
 ---
 <Base title="Second Year" description="Digital companion to Algebra: The Second Year — labs, checked practice, same 1-1 outline.">
   <section class="hero">
@@ -49,7 +50,7 @@ import { withBase } from "../lib/withBase";
         <a class="card ch-card" href={withBase(`chapters/${ch.slug}/`)} style={`--ch-color:${ch.color}`}>
           <div class="num">Chapter {ch.n}</div>
           <h3 style="margin:0.2rem 0">{ch.title}</h3>
-          <p class="muted" style="margin:0">{ch.blurb}</p>
+          <p class="muted" style="margin:0" set:html={renderProse(ch.blurb)} />
           <p class="faint" style="margin:0.5rem 0 0">{ch.sections.length} sections · {ch.sections[0].id}–{ch.sections.at(-1)!.id}</p>
         </a>
       ))}

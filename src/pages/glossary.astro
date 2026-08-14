@@ -1,9 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 import { glossary } from "../lib/glossary";
-import { tex } from "../lib/katex";
+import { tex, renderProse } from "../lib/katex";
 import { withBase } from "../lib/withBase";
-import "katex/dist/katex.min.css";
 
 const sorted = [...glossary].sort((a, b) => a.term.localeCompare(b.term));
 ---
@@ -13,8 +12,8 @@ const sorted = [...glossary].sort((a, b) => a.term.localeCompare(b.term));
   <p class="lede">Short definitions with a jump back to the section that owns them. Full statements live on paper.</p>
   {sorted.map((g) => (
     <article class="idea term" id={g.id}>
-      <h3>{g.term} <a class="faint" href={withBase(`chapters/${g.section.split("-")[0].padStart(2, "0")}/${g.section}/`)}>§{g.section}</a></h3>
-      <p style="margin:0">{g.def}</p>
+      <h3><span set:html={renderProse(g.term)} /> <a class="faint" href={withBase(`chapters/${g.section.split("-")[0].padStart(2, "0")}/${g.section}/`)}>§{g.section}</a></h3>
+      <p style="margin:0" set:html={renderProse(g.def)} />
       {g.tex && <div set:html={tex(g.tex, true)} />}
     </article>
   ))}

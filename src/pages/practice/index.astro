@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import { packs } from "../../lib/packs";
 import { withBase } from "../../lib/withBase";
+import { renderProse } from "../../lib/katex";
 
 const bands = [...new Set(packs.map((p) => p.band))];
 ---
@@ -19,7 +20,7 @@ const bands = [...new Set(packs.map((p) => p.band))];
         {packs.filter((p) => p.band === band).map((p) => (
           <a class="card ch-card" href={withBase(`practice/${p.id}/`)}>
             <h3 style="margin:0.15rem 0">{p.title}</h3>
-            <p class="muted" style="margin:0">{p.blurb}</p>
+            <p class="muted" style="margin:0" set:html={renderProse(p.blurb)} />
           </a>
         ))}
       </div>

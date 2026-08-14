@@ -11,6 +11,7 @@ import {
 } from "../src/lib/math";
 import { packs, gradeItem } from "../src/lib/packs";
 import { chapters, allSections, SECTION_COUNT } from "../src/lib/curriculum";
+import { renderProse, autoTex } from "../src/lib/katex";
 
 describe("fractions", () => {
   it("reduces and compares", () => {
@@ -72,5 +73,39 @@ describe("packs", () => {
 
   it("rng is deterministic", () => {
     expect(irand(mulberry32(1), 0, 10)).toBe(irand(mulberry32(1), 0, 10));
+  });
+});
+
+describe("renderProse", () => {
+  it("renders $A = A_0 e^{kt}$ without raw caret-braces", () => {
+    const html = renderProse("$A = A_0 e^{kt}$");
+    expect(html).toContain("katex");
+    expect(html).not.toContain("^{");
+    expect(html).toContain("e");
+  });
+
+  it("auto-renders leftover e^{kt} in mixed prose", () => {
+    const html = autoTex("A = A₀ e^{kt} models growth.");
+    expect(html).toContain("katex");
+    expect(html).not.toContain("^{");
+    expect(html).toContain("A₀");
+  });
+
+  it("renders b^x and a_n", () => {
+    expect(renderProse("then b^x and a_n")).toContain("katex");
+    expect(renderProse("then b^x and a_n")).not.toContain("b^x");
+  });
+
+  it("escapes plain HTML", () => {
+    expect(renderProse("a < b")).toContain("&lt;");
+  });
+
+  it("leaves no raw ^{ in section prose", () => {
+    for (const s of allSections()) {
+      for (const chunk of [s.why, s.labPrompt, s.bookCue, ...s.ideas.map((i) => i.text), ...s.checkpoints.map((c) => c.prompt)]) {
+        const html = renderProse(chunk);
+        expect(html, chunk).not.toContain("^{");
+      }
+    }
   });
 });

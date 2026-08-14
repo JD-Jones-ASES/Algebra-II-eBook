@@ -1,14 +1,12 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import { chapters, neighbors } from "../../../lib/curriculum";
-import { tex } from "../../../lib/katex";
+import { tex, renderProse, plainText } from "../../../lib/katex";
 import { withBase } from "../../../lib/withBase";
 import LabHost from "../../../islands/labs/LabHost.svelte";
 import Checkpoint from "../../../islands/Checkpoint.svelte";
 import Drill from "../../../islands/Drill.svelte";
 import MarkDone from "../../../islands/MarkDone.svelte";
-import "katex/dist/katex.min.css";
-
 export function getStaticPaths() {
   return chapters.flatMap((c) =>
     c.sections.map((s) => ({ params: { ch: c.slug, sec: s.id } })),
@@ -20,24 +18,24 @@ const chapter = chapters.find((c) => c.slug === ch)!;
 const section = chapter.sections.find((s) => s.id === sec)!;
 const { prev, next } = neighbors(section.id);
 ---
-<Base title={`§${section.id} ${section.title}`} description={section.why}>
+<Base title={`§${section.id} ${section.title}`} description={plainText(section.why)}>
   <p class="kicker">Chapter {chapter.n} · {chapter.title}</p>
   <h1>§{section.id} {section.title}</h1>
-  <p class="badge book">{section.bookCue}</p>
-  <p class="lede">{section.why}</p>
+  <p class="badge book" set:html={renderProse(section.bookCue)} />
+  <p class="lede" set:html={renderProse(section.why)} />
 
   <h2>Key ideas</h2>
   <p class="faint">Names from the book — not a reprint. Open the matching boxes on paper for the full statement.</p>
   {section.ideas.map((idea) => (
     <div class={`idea ${idea.kind}`}>
-      <h3>{idea.title}</h3>
-      <p style="margin:0">{idea.text}</p>
+      <h3 set:html={renderProse(idea.title)} />
+      <p style="margin:0" set:html={renderProse(idea.text)} />
       {idea.tex && <div set:html={tex(idea.tex, true)} />}
     </div>
   ))}
 
   <h2>Lab</h2>
-  <p class="muted">{section.labPrompt}</p>
+  <p class="muted" set:html={renderProse(section.labPrompt)} />
   <LabHost id={section.lab} client:visible />
 
   <h2>Checkpoints</h2>
