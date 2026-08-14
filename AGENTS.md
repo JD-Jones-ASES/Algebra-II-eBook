@@ -16,7 +16,7 @@ Digital companion to *Algebra: The Second Year*. Same outline as the book
 
 | Path | Role |
 | --- | --- |
-| `src/lib/curriculum.ts` | 9 chapters, 52 sections |
+| `src/lib/curriculum.ts` | 9 chapters, 51 sections |
 | `src/lib/packs.ts` | Practice generators + `gradeItem` |
 | `src/lib/math.ts` | Fractions, intervals, RNG |
 | `src/lib/glossary.ts` / `reference.ts` | Terms and formulas |

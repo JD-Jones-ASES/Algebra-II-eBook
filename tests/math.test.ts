@@ -40,10 +40,10 @@ describe("fractions", () => {
 });
 
 describe("curriculum", () => {
-  it("has nine chapters and 52 sections", () => {
+  it("has nine chapters and 51 sections", () => {
     expect(chapters).toHaveLength(9);
-    expect(SECTION_COUNT).toBe(52);
-    expect(allSections()).toHaveLength(52);
+    expect(SECTION_COUNT).toBe(51);
+    expect(allSections()).toHaveLength(51);
   });
 
   it("uses Dolciani ids", () => {

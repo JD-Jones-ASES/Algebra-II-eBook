@@ -13,7 +13,7 @@ browser. No account. No server.
 
 | Surface | Role |
 | --- | --- |
-| `/chapters/NN/N-N/` | 9 chapters, 52 sections — book cue, key ideas, lab, checkpoints, drill |
+| `/chapters/NN/N-N/` | 9 chapters, 51 sections — book cue, key ideas, lab, checkpoints, drill |
 | `/practice/` | FactForge-style packs aligned to the course |
 | `/labs/` | Ten instruments (number line through conics) |
 | `/glossary/` | Terms from the book, linked back to sections |
