@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="About">
+  <p class="kicker">About</p>
+  <h1>Second Year</h1>
+  <p class="lede">
+    A digital companion to <em>Algebra: The Second Year</em> by JD Jones (CC BY-SA 4.0).
+    Students already have the physical book and the PDF. This site keeps the same chapter and
+    section numbers and adds what print cannot: labs, instant checks, and generated practice.
+  </p>
+  <h2>What this is not</h2>
+  <p>
+    It is not a transcription of the textbook. Worked examples, Group A–B–C exercises, and the
+    full prose stay in the book. If a definition here feels short, that is on purpose — open §N-N
+    on paper.
+  </p>
+  <h2>How answers are graded</h2>
+  <p>
+    Drills run entirely in the browser. Where the item is a rational number, equivalent fractions
+    count. Intervals are normalized (so <code>(-infty,2]</code> and <code>(−∞, 2]</code> agree).
+    There is no remote model in the loop — a wrong check is a bug in the grader or the item, not
+    a hallucination.
+  </p>
+  <h2>Privacy</h2>
+  <p>
+    Progress and theme preference are stored in <code>localStorage</code> on this device. Nothing
+    is uploaded. Clearing site data clears the marks.
+  </p>
+  <h2>License</h2>
+  <p>
+    Companion content (prose, glossary, reference, pedagogical design of the labs):
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, JD Jones.
+    Site code (Astro shell, Svelte islands, practice engine): MIT, JD Jones.
+    The source textbook is separately licensed CC BY-SA 4.0.
+  </p>
+  <h2>How it was made</h2>
+  <p>
+    Directed by JD Jones. Built as a static Astro site with Svelte islands and KaTeX, for GitHub
+    Pages. Inspired by the author’s other portals — Quadrature, Affinity, FactForge — and by
+    recent AI-authored companions (interactive labs, curriculum-aligned drills, local progress)
+    without copying their content.
+  </p>
+  <h2>Book.zip</h2>
+  <p>
+    The repository still holds the LaTeX source archive of the textbook. This companion does not
+    compile it; it only follows its outline.
+  </p>
+</Base>

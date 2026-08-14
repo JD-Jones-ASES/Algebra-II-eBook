@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import { formulas } from "../lib/reference";
+import { tex } from "../lib/katex";
+import { withBase } from "../lib/withBase";
+import "katex/dist/katex.min.css";
+---
+<Base title="Reference">
+  <p class="kicker">Formulas</p>
+  <h1>A one-page sheet</h1>
+  <p class="lede">The identities the course keeps using. Hover nothing — they are all here. Each line points at the section that introduces it.</p>
+  {formulas.map((f) => (
+    <article class="card" id={f.id} style="margin:0.65rem 0">
+      <div class="kicker"><a href={withBase(`chapters/${f.section.split("-")[0].padStart(2, "0")}/${f.section}/`)}>§{f.section}</a> · {f.title}</div>
+      <div set:html={tex(f.tex, true)} />
+      {f.note && <p class="faint" style="margin:0">{f.note}</p>}
+    </article>
+  ))}
+</Base>

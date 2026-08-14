@@ -1,0 +1,77 @@
+---
+import "@fontsource-variable/space-grotesk";
+import "@fontsource/ibm-plex-mono";
+import "../styles/portal.css";
+import { withBase } from "../lib/withBase";
+import ThemeToggle from "../islands/ThemeToggle.svelte";
+import CommandSearch from "../islands/CommandSearch.svelte";
+import ProgressChip from "../islands/ProgressChip.svelte";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = "Second Year", description = "Digital companion to Algebra: The Second Year." } = Astro.props;
+const here = Astro.url.pathname;
+function current(href: string) {
+  const path = withBase(href);
+  return here === path || here.startsWith(path) ? "page" : undefined;
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title === "Second Year" ? title : `${title} · Second Year`}</title>
+    <link rel="icon" href={withBase("favicon.svg")} type="image/svg+xml" />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem("second-year-theme");
+          if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "ink" : "paper";
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "paper");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={withBase("")}><em>Second</em> Year</a>
+        <nav class="nav" aria-label="Primary">
+          <a href={withBase("chapters/")} aria-current={current("chapters/")}>Chapters</a>
+          <a href={withBase("practice/")} aria-current={current("practice/")}>Practice</a>
+          <a href={withBase("labs/")} aria-current={current("labs/")}>Labs</a>
+          <a href={withBase("glossary/")} aria-current={current("glossary/")}>Glossary</a>
+          <a href={withBase("reference/")} aria-current={current("reference/")}>Reference</a>
+          <a href={withBase("map/")} aria-current={current("map/")}>Map</a>
+          <ProgressChip client:load />
+          <ThemeToggle client:load />
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>
+          Companion to <em>Algebra: The Second Year</em> · JD Jones ·
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          (content) · MIT (code)
+        </div>
+        <div>
+          <a href={withBase("about/")}>About</a>
+          · Keep the book open. This site does not reprint it.
+        </div>
+      </div>
+    </footer>
+    <CommandSearch client:load />
+  </body>
+</html>

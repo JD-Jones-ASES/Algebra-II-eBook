@@ -1,0 +1,68 @@
+---
+import Base from "../layouts/Base.astro";
+import { chapters, SECTION_COUNT } from "../lib/curriculum";
+import { packs } from "../lib/packs";
+import { withBase } from "../lib/withBase";
+---
+<Base title="Second Year" description="Digital companion to Algebra: The Second Year — labs, checked practice, same 1-1 outline.">
+  <section class="hero">
+    <p class="kicker">A companion, not a reprint</p>
+    <h1>The book stays on the desk.<br />This site does what paper cannot.</h1>
+    <p class="lede">
+      <em>Algebra: The Second Year</em> already has the definitions, the worked examples, and the
+      Group A–B–C exercises. Second Year is the digital twin: the same Chapter&nbsp;NN / Section&nbsp;N-N
+      outline, with interactive labs, checkpoints you can actually check, and generated drills
+      graded exactly on this device. No account. No server.
+    </p>
+    <p>
+      <a class="btn primary" href={withBase("chapters/")}>Open the outline</a>
+      <a class="btn" href={withBase("practice/")} style="margin-left:0.4rem">Start a drill</a>
+    </p>
+    <p class="faint">⌘K / Ctrl-K searches every section, term, and formula.</p>
+  </section>
+
+  <section style="margin-top:2.5rem">
+    <h2>How to use it</h2>
+    <div class="grid cols-3">
+      <div class="card">
+        <div class="badge book">Book</div>
+        <h3>Read there</h3>
+        <p class="muted">Open the matching section in the printed book or PDF. Cover the solution. Attempt the example.</p>
+      </div>
+      <div class="card">
+        <div class="badge machine">Lab</div>
+        <h3>Move it here</h3>
+        <p class="muted">Every section has an instrument — number line, parabola, complex plane, rational features, conics.</p>
+      </div>
+      <div class="card">
+        <div class="badge machine">Check</div>
+        <h3>Prove it to yourself</h3>
+        <p class="muted">Checkpoints and FactForge-style drills grade on the spot. Progress lives in localStorage on this browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top:2.5rem">
+    <h2>Nine chapters · {SECTION_COUNT} sections</h2>
+    <div class="grid cols-2">
+      {chapters.map((ch) => (
+        <a class="card ch-card" href={withBase(`chapters/${ch.slug}/`)} style={`--ch-color:${ch.color}`}>
+          <div class="num">Chapter {ch.n}</div>
+          <h3 style="margin:0.2rem 0">{ch.title}</h3>
+          <p class="muted" style="margin:0">{ch.blurb}</p>
+          <p class="faint" style="margin:0.5rem 0 0">{ch.sections.length} sections · {ch.sections[0].id}–{ch.sections.at(-1)!.id}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section style="margin-top:2.5rem">
+    <h2>Practice packs</h2>
+    <p class="muted">Given most of the story, supply the rest. Equivalent fractions count.</p>
+    <p>
+      {packs.map((p) => (
+        <a class="badge machine" href={withBase(`practice/${p.id}/`)} style="margin:0.2rem 0.25rem 0.2rem 0">{p.title}</a>
+      ))}
+    </p>
+  </section>
+</Base>

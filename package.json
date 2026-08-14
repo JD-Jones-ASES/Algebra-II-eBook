@@ -1,0 +1,25 @@
+{
+  "name": "second-year",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Digital companion to Algebra: The Second Year — static, verified practice and labs.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "^7.1.0",
+    "@fontsource-variable/space-grotesk": "^5.2.5",
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "astro": "^5.10.1",
+    "katex": "^0.16.22",
+    "svelte": "^5.34.1"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  }
+}
