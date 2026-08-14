@@ -25,7 +25,8 @@ export type LabId =
   | "rational"
   | "explog"
   | "transform"
-  | "conic";
+  | "conic"
+  | "piecewise";
 
 export type Section = {
   id: string;
@@ -450,7 +451,7 @@ export const chapters: Chapter[] = [
         bookCue: "Open §4-2. Sketch y = x, x², x³, x⁴ on one pair of axes.",
         lab: "function",
         labPrompt: "Toggle even vs odd powers. Watch the ends.",
-        pack: "powers-roots",
+        pack: "power-fn",
         ideas: [
           { kind: "term", title: "Power function", text: "f(x) = ax^n for a constant n. Here n is a positive integer." },
           { kind: "property", title: "End behavior", text: "Even degree: same-side ends. Odd degree: opposite-side ends. Leading coefficient sets up vs down." },
@@ -469,7 +470,7 @@ export const chapters: Chapter[] = [
         bookCue: "Open §4-3. Write the domain of every transformed example before you graph.",
         lab: "function",
         labPrompt: "y = √(x−h) + k starts at (h, k) and only exists for x ≥ h.",
-        pack: "powers-roots",
+        pack: "sqrt-fn",
         ideas: [
           { kind: "term", title: "Square root function", text: "f(x) = √x, domain [0, ∞), range [0, ∞)." },
           { kind: "property", title: "Domain after a shift", text: "√(x−h) requires x ≥ h." },
@@ -574,7 +575,7 @@ export const chapters: Chapter[] = [
         bookCue: "Open §5-3. Use the section’s strategy list as a checklist on every exercise.",
         lab: "polynomial",
         labPrompt: "A repeated factor (x−r)² touches and turns at r.",
-        pack: "factor-quad",
+        pack: "factor-poly",
         ideas: [
           { kind: "term", title: "Multiplicity", text: "The power of (x−r) in a factorization. Odd: the graph crosses. Even: it touches." },
           { kind: "property", title: "Sum / difference of cubes", text: "a³ ± b³ = (a ± b)(a² ∓ ab + b²)." },
@@ -612,7 +613,7 @@ export const chapters: Chapter[] = [
         bookCue: "Open §5-5. List the rational-root candidates before you test any.",
         lab: "polynomial",
         labPrompt: "Possible rational roots are ±(factors of constant)/(factors of leading).",
-        pack: "poly-div",
+        pack: "rational-root",
         ideas: [
           { kind: "property", title: "Factor theorem", text: "(x−c) is a factor of p iff p(c) = 0." },
           { kind: "property", title: "Rational root theorem", text: "Any rational root p/q in lowest terms has p dividing the constant term and q dividing the leading coefficient." },
@@ -631,7 +632,7 @@ export const chapters: Chapter[] = [
         bookCue: "Open §5-6. Sketch each example from zeros and end behavior before you look at the figure.",
         lab: "polynomial",
         labPrompt: "Place zeros, set multiplicities, read the ends from the leading term.",
-        pack: "poly-ops",
+        pack: "poly-graph",
         ideas: [
           { kind: "term", title: "Zero / x-intercept", text: "p(r) = 0 iff the graph meets the x-axis at r (over the reals)." },
           { kind: "property", title: "Sketch order", text: "End behavior, zeros with multiplicity, a test point in each interval, smooth curve." },
@@ -650,13 +651,14 @@ export const chapters: Chapter[] = [
         bookCue: "Open §5-7. Build the sign chart before you write the interval answer.",
         lab: "polynomial",
         labPrompt: "The graph is above the axis where p(x) > 0. Read the inequality off the picture.",
-        pack: "inequalities",
+        pack: "poly-ineq",
         ideas: [
           { kind: "property", title: "Sign chart", text: "Critical points split the line. Signs are constant on each open interval." },
           { kind: "caution", title: "Closed vs open", text: "Include zeros when the inequality is ≥ or ≤, unless a factor cancels and leaves a hole." },
         ],
         checkpoints: [
-          { prompt: "Solve (x−1)(x+2) > 0. Write the union of intervals with U.", accept: ["(-infty,-2)U(1,infty)", "(-infty,-2)u(1,infty)"], kind: "interval" },
+          { prompt: "Solve $(x-1)(x+2)>0$. Write the union of intervals with U.", accept: ["(-infty,-2)U(1,infty)", "(-infty,-2)u(1,infty)"], kind: "interval" },
+          { prompt: "Solve $(x-1)(x+2)\\le 0$. Interval.", accept: ["[-2,1]", "[-2, 1]"], kind: "interval" },
         ],
       },
     ],
@@ -698,14 +700,14 @@ export const chapters: Chapter[] = [
         bookCue: "Open §6-2. Factor every denominator before you hunt an LCD.",
         lab: "rational",
         labPrompt: "The LCD is a graph of shared vertical features — common factors, not a product of leftovers.",
-        pack: "rational-simp",
+        pack: "rational-add",
         ideas: [
           { kind: "term", title: "LCD", text: "The least common multiple of the denominators, built from the highest power of each irreducible factor." },
           { kind: "caution", title: "The minus sign", text: "a/b − (c+d)/e needs a minus on both c and d." },
         ],
         checkpoints: [
-          { prompt: "1/x + 1/x =", accept: ["2/x"], kind: "text" },
-          { prompt: "1/2 + 1/6, as a simplified fraction.", accept: ["2/3"], kind: "exact" },
+          { prompt: "$\\dfrac{1}{x}+\\dfrac{1}{x}=$", accept: ["2/x"], kind: "text" },
+          { prompt: "$\\dfrac{1}{2}+\\dfrac{1}{6}$, simplified.", accept: ["2/3"], kind: "exact" },
         ],
       },
       {
@@ -717,7 +719,7 @@ export const chapters: Chapter[] = [
         bookCue: "Open §6-3. Factor every piece before you cancel across a product.",
         lab: "rational",
         labPrompt: "Multiplication does not add asymptotes the way addition can — it multiplies zeros and poles.",
-        pack: "rational-simp",
+        pack: "rational-mul",
         ideas: [
           { kind: "property", title: "Multiply", text: "(P/Q)·(R/S) = (PR)/(QS), then cancel." },
           { kind: "property", title: "Divide", text: "(P/Q) ÷ (R/S) = (P/Q)·(S/R), R ≠ 0." },
@@ -793,13 +795,14 @@ export const chapters: Chapter[] = [
         bookCue: "Open §6-7. One fraction, one sign chart, then read.",
         lab: "rational",
         labPrompt: "The graph is positive where it sits above the x-axis, and undefined on its vertical asymptotes.",
-        pack: "inequalities",
+        pack: "rational-ineq",
         ideas: [
           { kind: "property", title: "One side zero", text: "Bring everything to one side, combine, factor numerator and denominator, then chart signs." },
           { kind: "caution", title: "Open at poles", text: "Vertical asymptotes are never included in the solution set." },
         ],
         checkpoints: [
-          { prompt: "Solve 1/x > 0. Interval.", accept: ["(0,infty)", "(0, ∞)"], kind: "interval" },
+          { prompt: "Solve $1/x > 0$. Interval.", accept: ["(0,infty)", "(0, ∞)"], kind: "interval" },
+          { prompt: "Solve $1/(x-2)<0$. Interval.", accept: ["(-infty,2)", "(-∞,2)"], kind: "interval" },
         ],
       },
     ],
@@ -840,7 +843,7 @@ export const chapters: Chapter[] = [
         bookCue: "Open §7-2. Compare b > 1 (growth) with 0 < b < 1 (decay) on one pair of axes.",
         lab: "explog",
         labPrompt: "Change the base. Growth vs decay is whether b is bigger than 1.",
-        pack: "explog",
+        pack: "exp-eval",
         ideas: [
           { kind: "term", title: "Exponential function", text: "f(x) = b^x, b > 0, b ≠ 1. Horizontal asymptote y = 0." },
           { kind: "term", title: "Natural base e", text: "e ≈ 2.71828…. Continuous compounding uses e^{rt}." },
@@ -859,7 +862,7 @@ export const chapters: Chapter[] = [
         bookCue: "Open §7-3. Translate every log statement into an exponential and back.",
         lab: "explog",
         labPrompt: "y = log_b x is the reflection of y = b^x across y = x.",
-        pack: "explog",
+        pack: "log-eval",
         ideas: [
           { kind: "term", title: "Logarithm", text: "log_b a = c means b^c = a (a > 0, b > 0, b ≠ 1)." },
           { kind: "property", title: "Log laws", text: "log(xy)=log x+log y, log(x/y)=log x−log y, log(x^k)=k log x." },
@@ -879,7 +882,7 @@ export const chapters: Chapter[] = [
         bookCue: "Open §7-4. Try same-base first; logs are the backup, not the first move.",
         lab: "explog",
         labPrompt: "b^x = c is the intersection of an exponential with a horizontal line.",
-        pack: "explog",
+        pack: "exp-eq",
         ideas: [
           { kind: "property", title: "Same base", text: "If b^u = b^v then u = v (b > 0, b ≠ 1)." },
           { kind: "property", title: "Take logs", text: "b^x = c ⇒ x = log_b c = ln c / ln b." },
@@ -898,7 +901,7 @@ export const chapters: Chapter[] = [
         bookCue: "Open §7-5. Domain first, then algebra, then check.",
         lab: "explog",
         labPrompt: "A log equation is only alive where every argument is positive.",
-        pack: "explog",
+        pack: "log-eq",
         ideas: [
           { kind: "property", title: "Exponential form", text: "log_b a = c ⇔ b^c = a." },
           { kind: "caution", title: "Check arguments", text: "Reject any candidate that makes a log argument ≤ 0." },
@@ -917,7 +920,7 @@ export const chapters: Chapter[] = [
         bookCue: "Open §7-6. Sketch y = log₂ x and its three basic transformations.",
         lab: "explog",
         labPrompt: "Shift log_b(x−h): the vertical asymptote moves to x = h.",
-        pack: "explog",
+        pack: "log-fn",
         ideas: [
           { kind: "term", title: "Logarithmic function", text: "f(x) = log_b x, inverse of b^x. Domain (0, ∞), range ℝ." },
           { kind: "property", title: "Asymptote", text: "x = 0 for the parent; x = h after a horizontal shift of h." },
@@ -936,7 +939,7 @@ export const chapters: Chapter[] = [
         bookCue: "Open §7-7. Identify A₀, the base or k, and what t measures in each story.",
         lab: "explog",
         labPrompt: "Half-life is the t that cuts the graph to half its start. Doubling time is the t that doubles it.",
-        pack: "explog",
+        pack: "growth",
         ideas: [
           { kind: "property", title: "Continuous model", text: "$A = A_0 e^{kt}$. $k > 0$ growth; $k < 0$ decay." },
           { kind: "property", title: "Half-life", text: "$A_0/2 = A_0 e^{kt} \\Rightarrow t = \\ln(1/2)/k = -\\ln 2 / k$." },
@@ -1003,14 +1006,15 @@ export const chapters: Chapter[] = [
         bookCue: "Open §8-3. Contrast √x and ∛x on domain, range, and symmetry.",
         lab: "transform",
         labPrompt: "Cube root vs square root: one is born on the whole line.",
-        pack: "powers-roots",
+        pack: "cube-root",
         ideas: [
-          { kind: "term", title: "Cube root function", text: "f(x) = ∛x. Domain and range ℝ. Odd function: f(−x)=−f(x)." },
-          { kind: "property", title: "Even vs odd index", text: "Even index: radicand ≥ 0. Odd index: any real radicand." },
+          { kind: "term", title: "Cube root function", text: "$f(x) = \\sqrt[3]{x}$. Domain and range $\\mathbb{R}$. Odd: $f(-x)=-f(x)$. Inflection at the origin." },
+          { kind: "property", title: "Even vs odd index", text: "Even index: radicand $\\ge 0$. Odd index: any real radicand." },
         ],
         checkpoints: [
-          { prompt: "∛(−8) =", accept: ["-2"], kind: "exact" },
-          { prompt: "Domain of ∛(x+1), interval.", accept: ["r", "(-infty,infty)", "(-∞,∞)"], kind: "interval" },
+          { prompt: "$\\sqrt[3]{-8} =$", accept: ["-2"], kind: "exact" },
+          { prompt: "Domain of $\\sqrt[3]{x+1}$, interval.", accept: ["r", "(-infty,infty)", "(-∞,∞)"], kind: "interval" },
+          { prompt: "Inflection point of $h(x)=\\sqrt[3]{x-4}-2$. Enter $(h,k)$.", accept: ["(4,-2)", "(4, -2)"], kind: "text" },
         ],
       },
       {
@@ -1018,18 +1022,46 @@ export const chapters: Chapter[] = [
         ch: 8,
         n: 4,
         title: "More Exotic Functions",
-        why: "Piecewise definitions are how absolute value, steps, and many real models are actually written. Check continuity at the breakpoints by evaluating both pieces. Floor, ceiling, and a glance at a bell curve finish the tour.",
-        bookCue: "Open §8-4. Graph each piecewise example by graphing each piece on its interval only.",
-        lab: "function",
-        labPrompt: "A piecewise graph is several graphs wearing one name. Watch the breakpoints.",
-        pack: "functions",
+        why: "A piecewise function is several formulas wearing one name — tax brackets, phone plans, and $|x|$ are written this way. Graph each piece only on its interval: solid dot if the endpoint is included, open if not. Continuity at a breakpoint means the two pieces agree there. Floor and ceiling are constant between integers; a bell curve is a shape to recognize, not a formula to memorize.",
+        bookCue: "Open §8-4. Graph each piecewise example by graphing each piece on its interval only. Then try the same graph in the lab.",
+        lab: "piecewise",
+        labPrompt: "Pick a family. Probe $x$ and watch which piece owns it. A jump is two different $y$-values at the same $x$; a solid dot is the value the function actually takes.",
+        pack: "piecewise",
         ideas: [
-          { kind: "term", title: "Piecewise function", text: "Different formulas on different parts of the domain. Evaluate with the piece that owns the input." },
-          { kind: "term", title: "Step / floor", text: "⌊x⌋ is the greatest integer ≤ x. Jumps at the integers." },
+          { kind: "term", title: "Piecewise function", text: "Different formulas on non-overlapping pieces of the domain. To evaluate $f(a)$, use only the piece whose interval contains $a$.", tex: "f(x)=\\begin{cases}f_1(x)&x\\in I_1\\\\f_2(x)&x\\in I_2\\\\ \\vdots & \\\\ f_n(x)&x\\in I_n\\end{cases}" },
+          { kind: "property", title: "Graphing rule", text: "Draw each piece only on its interval. Solid dot ($\\bullet$) if the endpoint is included ($\\le$ or $\\ge$); open dot ($\\circ$) if it is excluded ($<$ or $>$)." },
+          { kind: "property", title: "Continuity at a breakpoint", text: "At $x=c$ the left piece, the right piece, and $f(c)$ must all give the same number. If the one-sided values differ, the graph jumps." },
+          { kind: "term", title: "Absolute value as piecewise", text: "$|x|$ is already two pieces. To rewrite $|ax+b|$, split at the root of $ax+b=0$.", tex: "|x|=\\begin{cases}x&x\\ge 0\\\\-x&x<0\\end{cases}" },
+          { kind: "term", title: "Floor and ceiling", text: "$\\lfloor x\\rfloor$ is the greatest integer $\\le x$; $\\lceil x\\rceil$ is the least integer $\\ge x$. The graph is a staircase — solid on the left of each step for floor." },
+          { kind: "note", title: "Bell curve", text: "The Gaussian $ae^{-(x-h)^2/(2\\sigma^2)}$ peaks at $x=h$ with height $a$ and never quite reaches $y=0$. Recognize the shape; use technology for coordinates." },
         ],
         checkpoints: [
-          { prompt: "f(x)=x if x<0, f(x)=x+1 if x≥0. f(0)=", accept: ["1"], kind: "exact" },
-          { prompt: "⌊3.7⌋ =", accept: ["3"], kind: "exact" },
+          {
+            prompt: "$$f(x)=\\begin{cases}x^2-1&x<0\\\\ 3&x=0\\\\ 2x+1&x>0\\end{cases}$$ $f(-3)=$",
+            accept: ["8"],
+            kind: "exact",
+            hint: "$-3<0$, so use $x^2-1$.",
+          },
+          {
+            prompt: "Same $f$. $f(0)=$",
+            accept: ["3"],
+            kind: "exact",
+            hint: "The middle piece owns $x=0$.",
+          },
+          {
+            prompt: "Same $f$. $f(4)=$",
+            accept: ["9"],
+            kind: "exact",
+            hint: "$4>0$, so use $2x+1$.",
+          },
+          {
+            prompt: "$$g(x)=\\begin{cases}-x+4&x\\le 1\\\\ x^2&x>1\\end{cases}$$ Is $g$ continuous at $x=1$? Enter yes or no.",
+            accept: ["no"],
+            kind: "text",
+            hint: "Left piece at $1$ is $3$; right piece at $1$ is $1$.",
+          },
+          { prompt: "$\\lfloor 3.7\\rfloor =$", accept: ["3"], kind: "exact" },
+          { prompt: "$\\lceil -1.2\\rceil =$", accept: ["-1"], kind: "exact", hint: "Least integer that is still $\\ge -1.2$." },
         ],
       },
     ],
@@ -1051,14 +1083,14 @@ export const chapters: Chapter[] = [
         bookCue: "Open §9-1. Complete the square on every general-form example.",
         lab: "conic",
         labPrompt: "Center and radius. Drag r; the algebra is the geometric definition.",
-        pack: "conics",
+        pack: "circles",
         ideas: [
-          { kind: "term", title: "Circle", text: "(x−h)² + (y−k)² = r². Center (h, k), radius r > 0." },
-          { kind: "property", title: "Complete the square", text: "Group x terms and y terms; complete each; move the constant." },
+          { kind: "term", title: "Circle", text: "$(x-h)^2 + (y-k)^2 = r^2$. Center $(h, k)$, radius $r > 0$." },
+          { kind: "property", title: "Complete the square", text: "Group $x$ terms and $y$ terms; complete each; move the constant." },
         ],
         checkpoints: [
-          { prompt: "Radius of (x−1)²+(y+2)²=25.", accept: ["5"], kind: "exact" },
-          { prompt: "Center x-coordinate of the same circle.", accept: ["1"], kind: "exact" },
+          { prompt: "Radius of $(x-1)^2+(y+2)^2=25$.", accept: ["5"], kind: "exact" },
+          { prompt: "Center $x$-coordinate of the same circle.", accept: ["1"], kind: "exact" },
         ],
       },
       {
@@ -1070,14 +1102,14 @@ export const chapters: Chapter[] = [
         bookCue: "Open §9-2. Mark focus and directrix on every standard-form graph.",
         lab: "conic",
         labPrompt: "Focus and directrix stay the same distance from the vertex. That distance is |p|.",
-        pack: "conics",
+        pack: "parabolas-conic",
         ideas: [
           { kind: "term", title: "Parabola (conic)", text: "Set of points equidistant from a focus and a directrix." },
-          { kind: "property", title: "4p", text: "In (x−h)² = 4p(y−k), the focus is p units from the vertex along the axis." },
+          { kind: "property", title: "$4p$", text: "In $(x-h)^2 = 4p(y-k)$, the focus is $p$ units from the vertex along the axis." },
         ],
         checkpoints: [
-          { prompt: "Vertex of (x−2)² = 8(y+1). Enter (h,k).", accept: ["(2,-1)", "(2, -1)"], kind: "text" },
-          { prompt: "4p = 8, so p =", accept: ["2"], kind: "exact" },
+          { prompt: "Vertex of $(x-2)^2 = 8(y+1)$. Enter $(h,k)$.", accept: ["(2,-1)", "(2, -1)"], kind: "text" },
+          { prompt: "$4p = 8$, so $p =$", accept: ["2"], kind: "exact" },
         ],
       },
       {
@@ -1089,14 +1121,14 @@ export const chapters: Chapter[] = [
         bookCue: "Open §9-3. Find a, b, c, and the foci before you sketch.",
         lab: "conic",
         labPrompt: "a is half the major axis. c² = a² − b². Foci sit on the major axis.",
-        pack: "conics",
+        pack: "ellipses",
         ideas: [
-          { kind: "term", title: "Ellipse", text: "Points where d(F₁)+d(F₂) is constant (and greater than the distance between foci)." },
-          { kind: "term", title: "Eccentricity", text: "e = c/a, 0 ≤ e < 1. Circles have e = 0." },
+          { kind: "term", title: "Ellipse", text: "Points where $d(F_1)+d(F_2)$ is constant (and greater than the distance between foci)." },
+          { kind: "term", title: "Eccentricity", text: "$e = c/a$, $0 \\le e < 1$. Circles have $e = 0$." },
         ],
         checkpoints: [
-          { prompt: "x²/25 + y²/9 = 1. a =", accept: ["5"], kind: "exact" },
-          { prompt: "b =", accept: ["3"], kind: "exact" },
+          { prompt: "$\\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$. $a =$", accept: ["5"], kind: "exact" },
+          { prompt: "Same ellipse. $b =$", accept: ["3"], kind: "exact" },
         ],
       },
       {
@@ -1108,14 +1140,29 @@ export const chapters: Chapter[] = [
         bookCue: "Open §9-4. Draw the central rectangle and the asymptotes before the branches.",
         lab: "conic",
         labPrompt: "Asymptotes through the center, slopes ±b/a (or ±a/b). The branches hug them.",
-        pack: "conics",
+        pack: "hyperbolas",
         ideas: [
-          { kind: "term", title: "Hyperbola", text: "Points where |d(F₁)−d(F₂)| is constant." },
-          { kind: "property", title: "Asymptotes", text: "For (x−h)²/a² − (y−k)²/b² = 1, the lines are y−k = ±(b/a)(x−h)." },
+          { kind: "term", title: "Hyperbola", text: "Points where $|d(F_1)-d(F_2)|$ is constant." },
+          { kind: "property", title: "Asymptotes", text: "For $\\dfrac{(x-h)^2}{a^2}-\\dfrac{(y-k)^2}{b^2}=1$, the lines are $y-k=\\pm\\dfrac{b}{a}(x-h)$. Draw the central rectangle first; the diagonals are the asymptotes." },
         ],
         checkpoints: [
-          { prompt: "x²/16 − y²/9 = 1. a =", accept: ["4"], kind: "exact" },
-          { prompt: "Slope of an asymptote (positive).", accept: ["3/4", "0.75"], kind: "exact" },
+          {
+            prompt: "$\\dfrac{x^2}{9}-\\dfrac{y^2}{4}=1$. $a=$",
+            accept: ["3"],
+            kind: "exact",
+            hint: "$a^2$ is the denominator under $x^2$.",
+          },
+          {
+            prompt: "Same hyperbola. Positive slope of an asymptote ($b/a$).",
+            accept: ["2/3"],
+            kind: "exact",
+            hint: "$b^2=4$, so $b=2$. Slope is $b/a$.",
+          },
+          {
+            prompt: "Same hyperbola. Right-hand vertex, $x$-coordinate.",
+            accept: ["3"],
+            kind: "exact",
+          },
         ],
       },
     ],

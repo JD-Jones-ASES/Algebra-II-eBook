@@ -138,6 +138,8 @@ main { padding-top: 2rem; padding-bottom: 3rem; }
   padding: 0.85rem;
 }
 .lab-frame canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: #0f1214; }
+.piece-tex { overflow-x: auto; margin-bottom: 0.5rem; }
+.piece-tex .katex-display { margin: 0.2rem 0; }
 html:not([data-theme="ink"]) .lab-frame canvas { background: #f7f4ec; }
 
 .controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.1rem; margin-top: 0.75rem; align-items: end; }

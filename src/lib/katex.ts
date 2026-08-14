@@ -14,6 +14,16 @@ export function texDisplay(src: string): string {
   return tex(src, true);
 }
 
+/** Standard piecewise cases: `[expr, condition]` rows. */
+export function casesTex(rows: [string, string][]): string {
+  return `\\begin{cases}${rows.map(([expr, cond]) => `${expr} & ${cond}`).join(" \\\\ ")}\\end{cases}`;
+}
+
+/** Display-math piecewise prompt: the cases block, then a one-line question. */
+export function piecewisePrompt(name: string, rows: [string, string][], question: string): string {
+  return `$$${name}=${casesTex(rows)}$$\n${question}`;
+}
+
 export function escapeHtml(s: string): string {
   return s
     .replace(/&/g, "&amp;")

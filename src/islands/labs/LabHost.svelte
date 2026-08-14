@@ -10,6 +10,7 @@
   import ExpLogStudio from "./ExpLogStudio.svelte";
   import TransformStudio from "./TransformStudio.svelte";
   import ConicStudio from "./ConicStudio.svelte";
+  import PiecewiseStudio from "./PiecewiseStudio.svelte";
 
   let { id }: { id: LabId } = $props();
 </script>
@@ -32,6 +33,8 @@
   <ExpLogStudio />
 {:else if id === "transform"}
   <TransformStudio />
+{:else if id === "piecewise"}
+  <PiecewiseStudio />
 {:else}
   <ConicStudio />
 {/if}

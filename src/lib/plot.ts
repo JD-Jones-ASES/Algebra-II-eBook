@@ -100,3 +100,28 @@ export function strokeFn(
   }
   ctx.stroke();
 }
+
+/** Solid (included) or open (excluded) endpoint, as in a piecewise graph. */
+export function drawDot(
+  ctx: CanvasRenderingContext2D,
+  sx: (x: number) => number,
+  sy: (y: number) => number,
+  x: number,
+  y: number,
+  filled: boolean,
+  theme: Theme,
+  radius = 5,
+) {
+  ctx.beginPath();
+  ctx.arc(sx(x), sy(y), radius, 0, Math.PI * 2);
+  if (filled) {
+    ctx.fillStyle = theme.accent;
+    ctx.fill();
+  } else {
+    ctx.fillStyle = theme.paper;
+    ctx.fill();
+    ctx.strokeStyle = theme.accent;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+}

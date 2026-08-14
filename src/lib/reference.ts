@@ -43,4 +43,8 @@ export const formulas: Formula[] = [
   { id: "parab", title: "Vertical parabola (conic)", tex: "(x-h)^2=4p(y-k)", section: "9-2" },
   { id: "ellipse", title: "Ellipse", tex: "\\dfrac{(x-h)^2}{a^2}+\\dfrac{(y-k)^2}{b^2}=1", section: "9-3" },
   { id: "hyper", title: "Hyperbola", tex: "\\dfrac{(x-h)^2}{a^2}-\\dfrac{(y-k)^2}{b^2}=1", section: "9-4" },
+  { id: "hyper-asym", title: "Hyperbola asymptotes", tex: "y-k=\\pm\\dfrac{b}{a}(x-h)\\quad\\text{for }\\dfrac{(x-h)^2}{a^2}-\\dfrac{(y-k)^2}{b^2}=1", section: "9-4" },
+  { id: "piecewise", title: "Piecewise function", tex: "f(x)=\\begin{cases}f_1(x)&x\\in I_1\\\\f_2(x)&x\\in I_2\\end{cases}", section: "8-4" },
+  { id: "floor", title: "Floor / ceiling", tex: "\\lfloor x\\rfloor=\\max\\{n\\in\\mathbb{Z}:n\\le x\\},\\quad \\lceil x\\rceil=\\min\\{n\\in\\mathbb{Z}:n\\ge x\\}", section: "8-4" },
+  { id: "cbrt", title: "Cube root parent", tex: "f(x)=\\sqrt[3]{x},\\quad \\text{domain }=\\mathbb{R}", section: "8-3" },
 ];

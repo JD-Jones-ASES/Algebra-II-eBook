@@ -2,7 +2,7 @@
   import { setup, readTheme, axes, strokeFn } from "../../lib/plot";
 
   let canvas: HTMLCanvasElement;
-  let kind = $state<"abs" | "sqrt" | "power" | "piece">("abs");
+  let kind = $state<"abs" | "sqrt" | "cbrt" | "power">("abs");
   let n = $state(2);
   let h = $state(0);
   let k = $state(0);
@@ -10,8 +10,8 @@
   function f(x: number): number {
     if (kind === "abs") return Math.abs(x - h) + k;
     if (kind === "sqrt") return x - h < 0 ? NaN : Math.sqrt(x - h) + k;
-    if (kind === "power") return (x - h) ** n + k;
-    return x < 0 ? x + k : 0.5 * x + k;
+    if (kind === "cbrt") return Math.cbrt(x - h) + k;
+    return (x - h) ** n + k;
   }
 
   function draw() {
@@ -35,8 +35,8 @@
       <select bind:value={kind}>
         <option value="abs">|x − h| + k</option>
         <option value="sqrt">√(x − h) + k</option>
+        <option value="cbrt">∛(x − h) + k</option>
         <option value="power">x^n</option>
-        <option value="piece">piecewise</option>
       </select>
     </label>
     {#if kind === "power"}

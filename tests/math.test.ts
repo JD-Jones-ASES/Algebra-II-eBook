@@ -9,9 +9,9 @@ import {
   mulberry32,
   irand,
 } from "../src/lib/math";
-import { packs, gradeItem } from "../src/lib/packs";
+import { packs, gradeItem, getPack } from "../src/lib/packs";
 import { chapters, allSections, SECTION_COUNT } from "../src/lib/curriculum";
-import { renderProse, autoTex } from "../src/lib/katex";
+import { renderProse, autoTex, casesTex, piecewisePrompt } from "../src/lib/katex";
 
 describe("fractions", () => {
   it("reduces and compares", () => {
@@ -51,6 +51,24 @@ describe("curriculum", () => {
     expect(allSections()[0]!.id).toBe("1-1");
     expect(allSections().at(-1)!.id).toBe("9-4");
   });
+
+  it("every section pack exists", () => {
+    for (const s of allSections()) {
+      expect(getPack(s.pack), s.id).toBeTruthy();
+    }
+  });
+
+  it("section 8-4 is piecewise, not a linear-function page", () => {
+    const s = allSections().find((x) => x.id === "8-4")!;
+    expect(s.lab).toBe("piecewise");
+    expect(s.pack).toBe("piecewise");
+    expect(s.checkpoints.some((c) => c.prompt.includes("cases"))).toBe(true);
+  });
+
+  it("inequality sections are not using the linear-inequality pack", () => {
+    expect(allSections().find((x) => x.id === "5-7")!.pack).toBe("poly-ineq");
+    expect(allSections().find((x) => x.id === "6-7")!.pack).toBe("rational-ineq");
+  });
 });
 
 describe("packs", () => {
@@ -61,6 +79,17 @@ describe("packs", () => {
       expect(item.prompt.length).toBeGreaterThan(3);
       const accept = Array.isArray(item.accept) ? item.accept[0]! : item.accept;
       expect(gradeItem(accept, item)).toBe(true);
+    }
+  });
+
+  it("every pack stays gradeable across many seeds", () => {
+    for (const pack of packs) {
+      for (let seed = 0; seed < 40; seed++) {
+        const item = pack.generate(mulberry32(seed * 97 + 3));
+        const accept = Array.isArray(item.accept) ? item.accept[0]! : item.accept;
+        expect(gradeItem(accept, item), `${pack.id} seed ${seed}: ${item.prompt}`).toBe(true);
+        expect(renderProse(item.prompt), `${pack.id} seed ${seed}`).not.toContain("^{");
+      }
     }
   });
 
@@ -107,5 +136,32 @@ describe("renderProse", () => {
         expect(html, chunk).not.toContain("^{");
       }
     }
+  });
+
+  it("renders a standard cases piecewise block", () => {
+    const html = renderProse(piecewisePrompt("f(x)", [["x+3", "x<0"], ["5", "x=0"], ["x^2-1", "x>0"]], "$f(-4)=$"));
+    expect(html).toContain("katex");
+    expect(html).not.toContain("if x<0");
+    expect(casesTex([["x", "x\\ge 0"], ["-x", "x<0"]])).toContain("\\begin{cases}");
+  });
+});
+
+describe("hyperbola drill", () => {
+  it("grades b/a for x^2/9 - y^2/4 = 1", () => {
+    const pack = getPack("hyperbolas")!;
+    const item = {
+      prompt: "$\\dfrac{x^2}{9}-\\dfrac{y^2}{4}=1$. Positive slope of an asymptote (that is $b/a$).",
+      accept: ["2/3"],
+      kind: "exact" as const,
+    };
+    expect(gradeItem("2/3", item)).toBe(true);
+    expect(gradeItem("3/2", item)).toBe(false);
+    const html = renderProse(item.prompt);
+    expect(html).toContain("katex");
+    expect(html).not.toContain("x^2/9");
+    expect(html).not.toContain("^{");
+    const generated = pack.generate(() => 0);
+    expect(generated.prompt).toMatch(/\\dfrac\{x\^2\}/);
+    expect(gradeItem(Array.isArray(generated.accept) ? generated.accept[0]! : generated.accept, generated)).toBe(true);
   });
 });

@@ -20,7 +20,7 @@ Digital companion to *Algebra: The Second Year*. Same outline as the book
 | `src/lib/packs.ts` | Practice generators + `gradeItem` |
 | `src/lib/math.ts` | Fractions, intervals, RNG |
 | `src/lib/glossary.ts` / `reference.ts` | Terms and formulas |
-| `src/islands/labs/` | Canvas instruments |
+| `src/islands/labs/` | Canvas instruments, including piecewise cases |
 | `src/pages/chapters/[ch]/[sec].astro` | Section companion page |
 | `tests/math.test.ts` | Grader + pack smoke |
 

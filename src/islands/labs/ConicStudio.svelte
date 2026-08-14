@@ -40,6 +40,9 @@
         else ctx.lineTo(sx(x), sy(y));
       }
     } else {
+      ctx.strokeStyle = t.line;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(sx(h - a), sy(k + b), sx(h + a) - sx(h - a), sy(k - b) - sy(k + b));
       ctx.setLineDash([4, 4]);
       ctx.strokeStyle = t.accent2;
       ctx.beginPath();
@@ -50,34 +53,15 @@
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.strokeStyle = t.accent;
-      ctx.beginPath();
-      for (const sign of [-1, 1]) {
-        let started = false;
-        for (let i = 0; i <= 200; i++) {
-          const x = h + sign * (a + (i / 200) * 6);
-          const inside = (x - h) ** 2 / a ** 2 - 1;
-          if (inside < 0) continue;
-          const y1 = k + b * Math.sqrt(inside);
-          const y2 = k - b * Math.sqrt(inside);
-          if (!started) {
-            ctx.moveTo(sx(x), sy(y1));
-            started = true;
-          } else ctx.lineTo(sx(x), sy(y1));
-          void y2;
-        }
-      }
-      for (const sign of [-1, 1]) {
-        let started = false;
+      ctx.lineWidth = 2.2;
+      for (const side of [-1, 1]) {
         ctx.beginPath();
-        for (let i = 0; i <= 200; i++) {
-          const x = h + sign * (a + (i / 200) * 6);
-          const inside = (x - h) ** 2 / a ** 2 - 1;
-          if (inside < 0) continue;
-          const y2 = k - b * Math.sqrt(inside);
-          if (!started) {
-            ctx.moveTo(sx(x), sy(y2));
-            started = true;
-          } else ctx.lineTo(sx(x), sy(y2));
+        for (let i = 0; i <= 160; i++) {
+          const tH = -2.6 + (5.2 * i) / 160;
+          const x = h + side * a * Math.cosh(tH);
+          const y = k + b * Math.sinh(tH);
+          if (i === 0) ctx.moveTo(sx(x), sy(y));
+          else ctx.lineTo(sx(x), sy(y));
         }
         ctx.stroke();
       }
