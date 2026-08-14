@@ -3,7 +3,7 @@
   import { setup, readTheme, axes, strokeFn, drawDot } from "../../lib/plot";
   import { casesTex } from "../../lib/katex";
 
-  type Preset = "eval" | "jump" | "glue" | "abs" | "floor" | "phone" | "bell";
+  type Preset = "eval" | "jump" | "glue" | "abs" | "floor" | "ceil" | "phone" | "bell";
 
   type Piece = {
     fn: (x: number) => number;
@@ -62,6 +62,21 @@
       }
       return out;
     }
+    if (kind === "ceil") {
+      const out: Piece[] = [];
+      for (let n = -6; n <= 5; n++) {
+        out.push({
+          fn: () => n + 1,
+          lo: n,
+          hi: n + 1,
+          closedLo: false,
+          closedHi: true,
+          tex: String(n + 1),
+          cond: `${n}<x\\le ${n + 1}`,
+        });
+      }
+      return out;
+    }
     if (kind === "phone") {
       return [
         { fn: () => 30, lo: 0, hi: 2, closedLo: true, closedHi: true, tex: "30", cond: "0\\le x\\le 2" },
@@ -86,7 +101,8 @@
     jump: "At x = 1 the pieces disagree (3 vs 1). Solid dot on the included value; open on the other.",
     glue: "Both pieces give 7 at x = 3, so the graph connects. That is the continuity check.",
     abs: "|x| is already piecewise: x when x ≥ 0, −x when x < 0.",
-    floor: "⌊x⌋ is constant on [n, n+1), solid on the left, open on the right.",
+    floor: "⌊x⌋ = greatest integer ≤ x. Constant on [n, n+1). Try x = 2.3 (answer 2) and x = −2.8 (answer −3, not −2).",
+    ceil: "⌈x⌉ = least integer ≥ x. Constant on (n, n+1]. Try x = 2.3 (answer 3) and x = −2.8 (answer −2).",
     phone: "Flat $30 up to 2 GB, then $15 per extra GB. Continuous at the cap.",
     bell: "Gaussian from §8-4. Peak at x = 2, height 5, never quite reaches y = 0.",
   };
@@ -97,6 +113,7 @@
     glue: { x0: -4, x1: 8, y0: -4, y1: 14 },
     abs: { x0: -6, x1: 6, y0: -2, y1: 8 },
     floor: { x0: -6, x1: 6, y0: -7, y1: 7 },
+    ceil: { x0: -6, x1: 6, y0: -7, y1: 7 },
     phone: { x0: -0.5, x1: 6, y0: -5, y1: 90 },
     bell: { x0: -4, x1: 8, y0: -1, y1: 6 },
   };
@@ -113,6 +130,7 @@
   function formula(kind: Preset): string {
     const ps = piecesFor(kind);
     if (kind === "floor") return "f(x)=\\lfloor x\\rfloor";
+    if (kind === "ceil") return "f(x)=\\lceil x\\rceil";
     if (kind === "bell") return `f(x)=${ps[0]!.tex}`;
     const name = kind === "phone" ? "C(x)" : kind === "abs" ? "|x|" : "f(x)";
     return `${name}=${casesTex(ps.map((p) => [p.tex, p.cond]))}`;
@@ -180,6 +198,7 @@
         <option value="glue">continuous join</option>
         <option value="abs">|x| as piecewise</option>
         <option value="floor">floor ⌊x⌋</option>
+        <option value="ceil">ceiling ⌈x⌉</option>
         <option value="phone">phone-plan model</option>
         <option value="bell">bell curve</option>
       </select>

@@ -158,7 +158,7 @@ export const chapters: Chapter[] = [
         ],
         checkpoints: [
           { prompt: "Simplify 2^3 · 2^4.", accept: ["128", "2^7"], kind: "exact" },
-          { prompt: "Rationalize 1/√2. Enter as a fraction with a radical, or 0.707 is not accepted — use sqrt(2)/2.", accept: ["sqrt(2)/2", "\\sqrt{2}/2", "√2/2"], kind: "text" },
+          { prompt: "Rationalize $1/\\sqrt{2}$.", accept: ["sqrt(2)/2", "\\sqrt{2}/2", "√2/2"], kind: "text", hint: "A fraction with a radical, such as $\\sqrt{2}/2$." },
         ],
       },
     ],
@@ -264,7 +264,7 @@ export const chapters: Chapter[] = [
           { kind: "property", title: "Three cases", text: "One solution (intersecting), none (parallel distinct), infinitely many (same line)." },
         ],
         checkpoints: [
-          { prompt: "Solve x + y = 5, x − y = 1. Enter x.", accept: ["3"], kind: "exact" },
+          { prompt: "Solve $x+y=5$, $x-y=1$. $x=$", accept: ["3"], kind: "exact" },
           { prompt: "Same system: enter y.", accept: ["2"], kind: "exact" },
         ],
       },
@@ -295,7 +295,7 @@ export const chapters: Chapter[] = [
         ],
         checkpoints: [
           { prompt: "i² =", accept: ["-1"], kind: "exact" },
-          { prompt: "(2+3i)+(1−5i). Enter a+bi with no spaces.", accept: ["3-2i", "3 + -2i"], kind: "text" },
+          { prompt: "$(2+3i)+(1-5i)=$", accept: ["3-2i", "3 + -2i"], kind: "text", hint: "Form $a+bi$." },
         ],
       },
       {
@@ -332,7 +332,7 @@ export const chapters: Chapter[] = [
           { kind: "property", title: "Special products", text: "Difference of squares, perfect-square trinomials. Recognize them on sight." },
         ],
         checkpoints: [
-          { prompt: "Factor x² + 5x + 6. Enter (x+a)(x+b) with a<b.", accept: ["(x+2)(x+3)", "(x+3)(x+2)"], kind: "text" },
+          { prompt: "Factor $x^2+5x+6$.", accept: ["(x+2)(x+3)", "(x+3)(x+2)"], kind: "text" },
           { prompt: "Factor x² − 16.", accept: ["(x-4)(x+4)", "(x+4)(x-4)"], kind: "text" },
         ],
       },
@@ -438,7 +438,7 @@ export const chapters: Chapter[] = [
           { kind: "property", title: "Vertex of |x−h|+k", text: "The V sits at (h, k)." },
         ],
         checkpoints: [
-          { prompt: "Vertex of y = |x + 2| − 3. Enter as (h,k).", accept: ["(-2,-3)", "(-2, -3)"], kind: "text" },
+          { prompt: "Vertex of $y=|x+2|-3$.", accept: ["(-2,-3)", "(-2, -3)"], kind: "text", hint: "Form $(h,k)$." },
           { prompt: "f(x) = |x|. f(−5) =", accept: ["5"], kind: "exact" },
         ],
       },
@@ -457,7 +457,7 @@ export const chapters: Chapter[] = [
           { kind: "property", title: "End behavior", text: "Even degree: same-side ends. Odd degree: opposite-side ends. Leading coefficient sets up vs down." },
         ],
         checkpoints: [
-          { prompt: "As x → ∞, x³ → ? Enter inf or -inf.", accept: ["inf", "infty", "∞"], kind: "text" },
+          { prompt: "As $x\\to\\infty$, $x^3\\to$?", accept: ["inf", "infty", "∞"], kind: "text", hint: "inf or -inf." },
           { prompt: "As x → −∞, x⁴ → ?", accept: ["inf", "infty", "∞"], kind: "text" },
         ],
       },
@@ -638,7 +638,7 @@ export const chapters: Chapter[] = [
           { kind: "property", title: "Sketch order", text: "End behavior, zeros with multiplicity, a test point in each interval, smooth curve." },
         ],
         checkpoints: [
-          { prompt: "p(x) = (x+2)²(x−1). Does the graph cross or touch at x=−2? Enter touch or cross.", accept: ["touch"], kind: "text" },
+          { prompt: "$p(x)=(x+2)^2(x-1)$. Cross or touch at $x=-2$?", accept: ["touch"], kind: "text" },
           { prompt: "At x=1?", accept: ["cross"], kind: "text" },
         ],
       },
@@ -975,7 +975,7 @@ export const chapters: Chapter[] = [
         ],
         checkpoints: [
           { prompt: "y = (x−3)² is the parabola shifted how many units right?", accept: ["3"], kind: "exact" },
-          { prompt: "y = −|x| is a reflection over which axis? Enter x or y.", accept: ["x"], kind: "text" },
+          { prompt: "$y=-|x|$ is a reflection over which axis?", accept: ["x"], kind: "text", hint: "x or y." },
         ],
       },
       {
@@ -1014,7 +1014,7 @@ export const chapters: Chapter[] = [
         checkpoints: [
           { prompt: "$\\sqrt[3]{-8} =$", accept: ["-2"], kind: "exact" },
           { prompt: "Domain of $\\sqrt[3]{x+1}$, interval.", accept: ["r", "(-infty,infty)", "(-∞,∞)"], kind: "interval" },
-          { prompt: "Inflection point of $h(x)=\\sqrt[3]{x-4}-2$. Enter $(h,k)$.", accept: ["(4,-2)", "(4, -2)"], kind: "text" },
+          { prompt: "Inflection point of $h(x)=\\sqrt[3]{x-4}-2$.", accept: ["(4,-2)", "(4, -2)"], kind: "text", hint: "Form $(h,k)$." },
         ],
       },
       {
@@ -1032,7 +1032,9 @@ export const chapters: Chapter[] = [
           { kind: "property", title: "Graphing rule", text: "Draw each piece only on its interval. Solid dot ($\\bullet$) if the endpoint is included ($\\le$ or $\\ge$); open dot ($\\circ$) if it is excluded ($<$ or $>$)." },
           { kind: "property", title: "Continuity at a breakpoint", text: "At $x=c$ the left piece, the right piece, and $f(c)$ must all give the same number. If the one-sided values differ, the graph jumps." },
           { kind: "term", title: "Absolute value as piecewise", text: "$|x|$ is already two pieces. To rewrite $|ax+b|$, split at the root of $ax+b=0$.", tex: "|x|=\\begin{cases}x&x\\ge 0\\\\-x&x<0\\end{cases}" },
-          { kind: "term", title: "Floor and ceiling", text: "$\\lfloor x\\rfloor$ is the greatest integer $\\le x$; $\\lceil x\\rceil$ is the least integer $\\ge x$. The graph is a staircase — solid on the left of each step for floor." },
+          { kind: "term", title: "Floor and ceiling", text: "$\\lfloor x\\rfloor$ (floor) is the greatest integer still $\\le x$ — on the number line, the integer at $x$ or immediately to its left. $\\lceil x\\rceil$ (ceiling) is the least integer still $\\ge x$ — at $x$ or immediately to its right. On an integer they agree." },
+          { kind: "note", title: "How to evaluate", text: "For a positive non-integer, floor drops the decimal and ceiling goes up: $\\lfloor 2.3\\rfloor=2$, $\\lceil 2.3\\rceil=3$. For a negative, ‘greatest integer $\\le$’ still means leftward, so $\\lfloor -2.8\\rfloor=-3$ (not $-2$), and $\\lceil -2.8\\rceil=-2$. Integers do not move: $\\lfloor -6\\rfloor=\\lceil -6\\rceil=-6$." },
+          { kind: "note", title: "What they count", text: "Floor counts complete groups: $\\lfloor 30/12\\rfloor=2$ whole years in 30 months. Ceiling rounds any leftover up: 20 muffins, 6 to a box needs $\\lceil 20/6\\rceil=4$ boxes." },
           { kind: "note", title: "Bell curve", text: "The Gaussian $ae^{-(x-h)^2/(2\\sigma^2)}$ peaks at $x=h$ with height $a$ and never quite reaches $y=0$. Recognize the shape; use technology for coordinates." },
         ],
         checkpoints: [
@@ -1055,13 +1057,16 @@ export const chapters: Chapter[] = [
             hint: "$4>0$, so use $2x+1$.",
           },
           {
-            prompt: "$$g(x)=\\begin{cases}-x+4&x\\le 1\\\\ x^2&x>1\\end{cases}$$ Is $g$ continuous at $x=1$? Enter yes or no.",
+            prompt: "$$g(x)=\\begin{cases}-x+4&x\\le 1\\\\ x^2&x>1\\end{cases}$$ Continuous at $x=1$?",
             accept: ["no"],
             kind: "text",
-            hint: "Left piece at $1$ is $3$; right piece at $1$ is $1$.",
+            hint: "Yes or no. Left piece at $1$ is $3$; right piece at $1$ is $1$.",
           },
-          { prompt: "$\\lfloor 3.7\\rfloor =$", accept: ["3"], kind: "exact" },
-          { prompt: "$\\lceil -1.2\\rceil =$", accept: ["-1"], kind: "exact", hint: "Least integer that is still $\\ge -1.2$." },
+          { prompt: "$\\lfloor 2.3\\rfloor=$", accept: ["2"], kind: "exact", hint: "Greatest integer $\\le 2.3$." },
+          { prompt: "$\\lfloor -2.8\\rfloor=$", accept: ["-3"], kind: "exact", hint: "$-3<-2.8<-2$. The greatest integer still $\\le -2.8$ is $-3$, not $-2$." },
+          { prompt: "$\\lceil 2.3\\rceil=$", accept: ["3"], kind: "exact", hint: "Least integer $\\ge 2.3$." },
+          { prompt: "$\\lceil -2.8\\rceil=$", accept: ["-2"], kind: "exact", hint: "Least integer that is still $\\ge -2.8$." },
+          { prompt: "20 muffins, 6 per box. How many boxes? $\\lceil 20/6\\rceil=$", accept: ["4"], kind: "exact", hint: "Any leftover muffin still needs a box." },
         ],
       },
     ],
@@ -1108,7 +1113,7 @@ export const chapters: Chapter[] = [
           { kind: "property", title: "$4p$", text: "In $(x-h)^2 = 4p(y-k)$, the focus is $p$ units from the vertex along the axis." },
         ],
         checkpoints: [
-          { prompt: "Vertex of $(x-2)^2 = 8(y+1)$. Enter $(h,k)$.", accept: ["(2,-1)", "(2, -1)"], kind: "text" },
+          { prompt: "Vertex of $(x-2)^2=8(y+1)$.", accept: ["(2,-1)", "(2, -1)"], kind: "text", hint: "Form $(h,k)$." },
           { prompt: "$4p = 8$, so $p =$", accept: ["2"], kind: "exact" },
         ],
       },
@@ -1153,10 +1158,10 @@ export const chapters: Chapter[] = [
             hint: "$a^2$ is the denominator under $x^2$.",
           },
           {
-            prompt: "Same hyperbola. Positive slope of an asymptote ($b/a$).",
+            prompt: "Positive slope of an asymptote of $\\dfrac{x^2}{9}-\\dfrac{y^2}{4}=1$.",
             accept: ["2/3"],
             kind: "exact",
-            hint: "$b^2=4$, so $b=2$. Slope is $b/a$.",
+            hint: "$a=3$, $b=2$. Asymptotes are $y=\\pm\\dfrac{b}{a}x$.",
           },
           {
             prompt: "Same hyperbola. Right-hand vertex, $x$-coordinate.",

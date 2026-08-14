@@ -147,21 +147,44 @@ describe("renderProse", () => {
 });
 
 describe("hyperbola drill", () => {
-  it("grades b/a for x^2/9 - y^2/4 = 1", () => {
-    const pack = getPack("hyperbolas")!;
+  it("accepts 2/3 and 4/6 for x^2/36 - y^2/16 = 1", () => {
     const item = {
-      prompt: "$\\dfrac{x^2}{9}-\\dfrac{y^2}{4}=1$. Positive slope of an asymptote (that is $b/a$).",
-      accept: ["2/3"],
+      prompt: "Positive slope of an asymptote of $\\dfrac{x^2}{36}-\\dfrac{y^2}{16}=1$.",
+      accept: ["2/3", "4/6"],
       kind: "exact" as const,
     };
     expect(gradeItem("2/3", item)).toBe(true);
+    expect(gradeItem("4/6", item)).toBe(true);
     expect(gradeItem("3/2", item)).toBe(false);
-    const html = renderProse(item.prompt);
-    expect(html).toContain("katex");
-    expect(html).not.toContain("x^2/9");
-    expect(html).not.toContain("^{");
-    const generated = pack.generate(() => 0);
-    expect(generated.prompt).toMatch(/\\dfrac\{x\^2\}/);
-    expect(gradeItem(Array.isArray(generated.accept) ? generated.accept[0]! : generated.accept, generated)).toBe(true);
+    expect(gradeItem("16/36", item)).toBe(false);
+    expect(item.prompt).not.toMatch(/that is|from /i);
+  });
+
+  it("generates the 36/16 slope item with those accepts", () => {
+    const pack = getPack("hyperbolas")!;
+    let found = false;
+    for (let seed = 0; seed < 200; seed++) {
+      const item = pack.generate(mulberry32(seed));
+      if (!item.prompt.includes("36") || !item.prompt.includes("16")) continue;
+      if (!/slope/i.test(item.prompt)) continue;
+      found = true;
+      expect(item.prompt).not.toMatch(/that is|b\/a/);
+      expect(gradeItem("2/3", item)).toBe(true);
+      expect(gradeItem("4/6", item)).toBe(true);
+      expect(gradeItem("3/2", item)).toBe(false);
+      break;
+    }
+    expect(found).toBe(true);
+  });
+});
+
+describe("practice voice", () => {
+  it("keeps teaching talk out of prompts", () => {
+    for (const pack of packs) {
+      for (let seed = 0; seed < 25; seed++) {
+        const item = pack.generate(mulberry32(seed * 13 + 1));
+        expect(item.prompt, `${pack.id} ${item.prompt}`).not.toMatch(/\bthat is\b|\bEnter |\bfrom standard/i);
+      }
+    }
   });
 });

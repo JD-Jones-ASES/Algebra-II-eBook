@@ -69,44 +69,47 @@ const classifyReals: Pack = {
     if (kind === "nat") {
       const n = irand(rng, 1, 12);
       return {
-        prompt: `Which is the smallest set containing ${n}? Enter N, Z, Q, or R.`,
+        prompt: `Smallest set containing $${n}$?`,
         accept: ["N", "n"],
         kind: "text",
-        hint: "Positive counting numbers live in ℕ.",
+        hint: "Answer N, Z, Q, or R. Positive counting numbers live in ℕ.",
         explain: `${n} ∈ ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ.`,
       };
     }
     if (kind === "int-neg") {
       const n = -irand(rng, 1, 9);
       return {
-        prompt: `Smallest set containing ${n}? N, Z, Q, or R.`,
+        prompt: `Smallest set containing $${n}$?`,
         accept: ["Z", "z"],
         kind: "text",
+        hint: "Answer N, Z, Q, or R.",
         explain: `${n} is an integer, not a natural.`,
       };
     }
     if (kind === "zero") {
       return {
-        prompt: "Smallest set containing 0? N, Z, Q, or R.",
+        prompt: "Smallest set containing $0$?",
         accept: ["Z", "z"],
         kind: "text",
-        hint: "This book takes ℕ = {1, 2, 3, …}.",
+        hint: "Answer N, Z, Q, or R. This book takes ℕ = {1, 2, 3, …}.",
       };
     }
     if (kind === "frac") {
       const n = nonzero(rng, 1, 7);
       const d = pick(rng, [2, 3, 4, 5, 6]);
       return {
-        prompt: `Smallest set containing ${n}/${d}? N, Z, Q, or R.`,
+        prompt: `Smallest set containing $${n}/${d}$?`,
         accept: ["Q", "q"],
         kind: "text",
+        hint: "Answer N, Z, Q, or R.",
       };
     }
     const name = pick(rng, ["√2", "√3", "π", "√5"]);
     return {
-      prompt: `Smallest set containing ${name}? Enter irrational or R.`,
+      prompt: `Smallest set containing $${name === "π" ? "\\pi" : `\\sqrt{${name.slice(1)}}`}$?`,
       accept: ["irrational", "irr"],
       kind: "text",
+      hint: "Answer irrational or R.",
     };
   },
 };
@@ -161,10 +164,10 @@ const inequalities: Pack = {
     else if (after === "≤") interval = `(-infty,${xBound}]`;
     else interval = `[${xBound},infty)`;
     return {
-      prompt: `Solve ${left} ${rel} ${rhs}. Interval notation.`,
+      prompt: `Solve $${left.replace(" ", "")} ${rel} ${rhs}$.`,
       accept: [interval],
       kind: "interval",
-      hint: a < 0 ? "Dividing by a negative flips the inequality." : "Divide; the inequality keeps its direction.",
+      hint: a < 0 ? "Interval notation. Dividing by a negative flips the inequality." : "Interval notation. Divide; the inequality keeps its direction.",
     };
   },
 };
@@ -172,17 +175,17 @@ const inequalities: Pack = {
 const absValue: Pack = {
   id: "abs-value",
   title: "Absolute value",
-  blurb: "|x − c| = k splits into two points. Enter the smaller solution.",
+  blurb: "The smaller solution of $|x-c|=k$.",
   band: "Ch 1",
   generate(rng) {
     const c = irand(rng, -5, 5);
     const k = irand(rng, 1, 6);
     const small = c - k;
     return {
-      prompt: `Solve $|x-(${c})|=${k}$. Smaller solution.`,
+      prompt: `Smaller solution of $|x-(${c})|=${k}$.`,
       accept: [String(small)],
       kind: "exact",
-      hint: "x = c + k or x = c − k.",
+      hint: "$x=c+k$ or $x=c-k$.",
       explain: `x = ${c} ± ${k}, so ${c - k} and ${c + k}.`,
     };
   },
@@ -222,7 +225,7 @@ const functions: Pack = {
     if (rng() < 0.35) {
       const c = irand(rng, -5, 5);
       return {
-        prompt: `Domain of $f(x)=1/(x${c >= 0 ? `-${c}` : `+${-c}`})$ excludes what $x$?`,
+        prompt: `What $x$ is excluded from the domain of $f(x)=1/(x${c >= 0 ? `-${c}` : `+${-c}`})$?`,
         accept: [String(c)],
         kind: "exact",
         hint: "The denominator cannot be zero.",
@@ -252,7 +255,7 @@ const slopeLine: Pack = {
       const dy = irand(rng, -5, 5);
       const m = frac(dy, dx);
       return {
-        prompt: `Slope through (${x1}, ${y1}) and (${x1 + dx}, ${y1 + dy}).`,
+        prompt: `Slope through $(${x1}, ${y1})$ and $(${x1 + dx}, ${y1 + dy})$.`,
         accept: [fmtF(m), String(dy / dx)],
         kind: "exact",
       };
@@ -260,7 +263,7 @@ const slopeLine: Pack = {
     const m = frac(nonzero(rng, -5, 5), pick(rng, [1, 2, 3, 4]));
     const perp = frac(-m.d, m.n);
     return {
-      prompt: `Slope perpendicular to ${fmtF(m)}.`,
+      prompt: `Slope perpendicular to $${fmtF(m)}$.`,
       accept: [fmtF(perp)],
       kind: "exact",
       hint: "Negative reciprocal.",
@@ -271,7 +274,7 @@ const slopeLine: Pack = {
 const systems: Pack = {
   id: "systems",
   title: "Linear systems",
-  blurb: "2×2 systems with a unique integer solution. Enter x.",
+  blurb: "2×2 systems with a unique integer solution.",
   band: "Ch 2",
   generate(rng) {
     const x = irand(rng, -5, 5);
@@ -284,10 +287,10 @@ const systems: Pack = {
     const c1 = a1 * x + b1 * y;
     const c2 = a2 * x + b2 * y;
     return {
-      prompt: `${a1}x + ${b1}y = ${c1},  ${a2}x + ${b2}y = ${c2}. Enter x.`,
+      prompt: `$${a1}x+${b1}y=${c1}$, $${a2}x+${b2}y=${c2}$. $x=$`,
       accept: [String(x)],
       kind: "exact",
-      hint: "Elimination or substitution. The companion only asks for x.",
+      hint: "Elimination or substitution.",
       explain: `(x, y) = (${x}, ${y}).`,
     };
   },
@@ -296,7 +299,7 @@ const systems: Pack = {
 const complexPack: Pack = {
   id: "complex",
   title: "Complex arithmetic",
-  blurb: "Add or multiply a+bi. Enter a+bi with no spaces (use 3-2i).",
+  blurb: "Add or multiply $a+bi$.",
   band: "Ch 3",
   generate(rng) {
     const a = irand(rng, -5, 5);
@@ -305,18 +308,19 @@ const complexPack: Pack = {
     const d = irand(rng, -4, 4);
     if (rng() < 0.5) {
       return {
-        prompt: `(${fmtComplex(a, b)}) + (${fmtComplex(c, d)}). Enter a+bi.`,
+        prompt: `$(${fmtComplex(a, b)})+(${fmtComplex(c, d)})=$`,
         accept: [fmtComplex(a + c, b + d)],
         kind: "text",
+        hint: "Answer in the form $a+bi$.",
       };
     }
     const re = a * c - b * d;
     const im = a * d + b * c;
     return {
-      prompt: `(${fmtComplex(a, b)})(${fmtComplex(c, d)}). Enter a+bi.`,
+      prompt: `$(${fmtComplex(a, b)})(${fmtComplex(c, d)})=$`,
       accept: [fmtComplex(re, im)],
       kind: "text",
-      hint: "i² = −1.",
+      hint: "Answer in the form $a+bi$. $i^2=-1$.",
     };
   },
 };
@@ -324,13 +328,13 @@ const complexPack: Pack = {
 const takeRoots: Pack = {
   id: "take-roots",
   title: "Taking roots",
-  blurb: "x² = c and (x−h)² = k. Enter the positive or specified root.",
+  blurb: "A specified root of $x^2=c$ or $(x-h)^2=k$.",
   band: "Ch 3",
   generate(rng) {
     if (rng() < 0.5) {
       const r = irand(rng, 2, 12);
       return {
-        prompt: `Solve x² = ${r * r}. Positive solution.`,
+        prompt: `Positive solution of $x^2=${r * r}$.`,
         accept: [String(r)],
         kind: "exact",
       };
@@ -338,7 +342,7 @@ const takeRoots: Pack = {
     const h = irand(rng, -4, 4);
     const k = irand(rng, 1, 6);
     return {
-      prompt: `Solve (x − ${h})² = ${k * k}. Larger solution.`,
+      prompt: `Larger solution of $(x-${h})^2=${k * k}$.`,
       accept: [String(h + k)],
       kind: "exact",
     };
@@ -348,7 +352,7 @@ const takeRoots: Pack = {
 const factorQuad: Pack = {
   id: "factor-quad",
   title: "Factor quadratics",
-  blurb: "Monic trinomials. Enter the smaller root of x² + bx + c = 0.",
+  blurb: "The smaller root of a monic quadratic.",
   band: "Ch 3",
   generate(rng) {
     const r = irand(rng, -6, 6);
@@ -358,8 +362,7 @@ const factorQuad: Pack = {
     const c = r * s;
     const small = Math.min(r, s);
     return {
-      prompt: `x² ${b < 0 ? "−" : "+"} ${Math.abs(b)}x ${c < 0 ? "−" : "+"} ${Math.abs(c)} = 0. Smaller root.`,
-      promptTex: `x^2 ${b < 0 ? "-" : "+"} ${Math.abs(b)}x ${c < 0 ? "-" : "+"} ${Math.abs(c)}=0`,
+      prompt: `Smaller root of $x^2${b < 0 ? "-" : "+"}${Math.abs(b)}x${c < 0 ? "-" : "+"}${Math.abs(c)}=0$.`,
       accept: [String(small)],
       kind: "exact",
       hint: "Find two numbers that multiply to c and add to b.",
@@ -378,7 +381,7 @@ const completeSquare: Pack = {
       const b = pick(rng, [-8, -6, -4, -2, 2, 4, 6, 8]);
       const add = frac(b * b, 4);
       return {
-        prompt: `What do you add to x² + ${b}x to complete the square?`,
+        prompt: `What do you add to $x^2+${b}x$ to complete the square?`,
         accept: [fmtF(add)],
         kind: "exact",
         hint: "(b/2)².",
@@ -388,7 +391,7 @@ const completeSquare: Pack = {
     const b = irand(rng, -7, 7);
     const c = irand(rng, -6, 6);
     return {
-      prompt: `Discriminant of x² ${b < 0 ? "−" : "+"} ${Math.abs(b)}x ${c < 0 ? "−" : "+"} ${Math.abs(c)}.`,
+      prompt: `Discriminant of $x^2${b < 0 ? "-" : "+"}${Math.abs(b)}x${c < 0 ? "-" : "+"}${Math.abs(c)}$.`,
       accept: [String(b * b - 4 * a * c)],
       kind: "exact",
     };
@@ -398,7 +401,7 @@ const completeSquare: Pack = {
 const vertex: Pack = {
   id: "vertex",
   title: "Vertex",
-  blurb: "h = −b/(2a) for a monic quadratic. Enter h.",
+  blurb: "$h=-b/(2a)$ for a monic quadratic.",
   band: "Ch 3",
   generate(rng) {
     const a = pick(rng, [1, 1, 1, 2, -1]);
@@ -407,7 +410,7 @@ const vertex: Pack = {
     // f = a(x-h)^2 + k = a x^2 - 2ah x + (ah^2+k)
     const b = -2 * a * h;
     return {
-      prompt: `Vertex x-coordinate of f(x) = ${a}x² ${b < 0 ? "−" : "+"} ${Math.abs(b)}x + …`,
+      prompt: `Vertex $x$-coordinate of $f(x)=${a}x^2${b < 0 ? "-" : "+"}${Math.abs(b)}x+\\cdots$`,
       accept: [String(h)],
       kind: "exact",
       hint: "h = −b/(2a).",
@@ -419,7 +422,7 @@ const vertex: Pack = {
 const absFn: Pack = {
   id: "abs-fn",
   title: "Absolute-value graphs",
-  blurb: "Vertex of y = |x − h| + k. Enter h.",
+  blurb: "Vertex $x$-coordinate of $y=|x-h|+k$.",
   band: "Ch 4",
   generate(rng) {
     const h = irand(rng, -6, 6);
@@ -495,7 +498,7 @@ const polyOps: Pack = {
       const c = irand(rng, -5, 5);
       const x = irand(rng, -3, 4);
       return {
-        prompt: `p(x)=${a}x²+${b}x+${c}. p(${x})=`,
+        prompt: `$p(x)=${a}x^2${b < 0 ? "" : "+"}${b}x${c < 0 ? "" : "+"}${c}$. $p(${x})=$`,
         accept: [String(a * x * x + b * x + c)],
         kind: "exact",
       };
@@ -503,7 +506,7 @@ const polyOps: Pack = {
     if (mode === "deg") {
       const n = irand(rng, 2, 6);
       return {
-        prompt: `Degree of 5x^${n} − x + 2.`,
+        prompt: `Degree of $5x^{${n}}-x+2$.`,
         accept: [String(n)],
         kind: "exact",
       };
@@ -511,7 +514,7 @@ const polyOps: Pack = {
     const p = irand(rng, 1, 6);
     const q = irand(rng, 1, 6);
     return {
-      prompt: `Constant term of (x+${p})(x+${q}).`,
+      prompt: `Constant term of $(x+${p})(x+${q})$.`,
       accept: [String(p * q)],
       kind: "exact",
     };
@@ -530,7 +533,7 @@ const polyDiv: Pack = {
     const c = irand(rng, -3, 3);
     const val = a * c * c + b * c + c0;
     return {
-      prompt: `Remainder: (${a}x²+${b}x+${c0}) ÷ (x−${c}).`,
+      prompt: `Remainder when $${a}x^2${b < 0 ? "" : "+"}${b}x${c0 < 0 ? "" : "+"}${c0}$ is divided by $x-${c}$.`,
       accept: [String(val)],
       kind: "exact",
       hint: "That remainder is p(c).",
@@ -548,16 +551,17 @@ const rationalSimp: Pack = {
       const r = irand(rng, -5, 5);
       const s = r + nonzero(rng, 1, 4);
       return {
-        prompt: `Simplify (x−${r})(x−${s})/(x−${r}) for x≠${r}. Enter x-?`,
+        prompt: `Simplify $\\dfrac{(x-${r})(x-${s})}{x-${r}}$.`,
         accept: [`x-${s}`, `x − ${s}`],
         kind: "text",
+        hint: `$x\\ne ${r}$.`,
       };
     }
     const a = frac(1, pick(rng, [2, 3, 4, 6]));
     const b = frac(1, pick(rng, [2, 3, 4, 6]));
     const sum = addF(a, b);
     return {
-      prompt: `${fmtF(a)} + ${fmtF(b)} =`,
+      prompt: `$${fmtF(a)}+${fmtF(b)}=$`,
       accept: [fmtF(sum)],
       kind: "exact",
     };
@@ -575,7 +579,7 @@ const rationalGraph: Pack = {
     if (q === p) q += 1;
     if (rng() < 0.5) {
       return {
-        prompt: `Vertical asymptote of (x−${p})/(x−${q}). The x-value.`,
+        prompt: `Vertical asymptote of $\\dfrac{x-${p}}{x-${q}}$. $x=$`,
         accept: [String(q)],
         kind: "exact",
       };
@@ -583,7 +587,7 @@ const rationalGraph: Pack = {
     const a = nonzero(rng, 1, 5);
     const b = nonzero(rng, 1, 5);
     return {
-      prompt: `Horizontal asymptote of (${a}x+1)/(${b}x−3). The y-value.`,
+      prompt: `Horizontal asymptote of $\\dfrac{${a}x+1}{${b}x-3}$. $y=$`,
       accept: [fmtF(frac(a, b))],
       kind: "exact",
       hint: "Equal degrees: ratio of leading coefficients.",
@@ -620,7 +624,7 @@ const inverse: Pack = {
     const x = irand(rng, -4, 6);
     const y = m * x + b;
     return {
-      prompt: `f(x)=${m}x+${b}. f⁻¹(${y}) =`,
+      prompt: `$f(x)=${affine(m, b)}$. $f^{-1}(${y})=$`,
       accept: [String(x)],
       kind: "exact",
       hint: "Swap: x = my + b, solve for y — or undo the operations.",
@@ -656,7 +660,7 @@ const explog: Pack = {
 const transforms: Pack = {
   id: "transforms",
   title: "Transformations",
-  blurb: "Read a shift or a stretch factor from a formula.",
+  blurb: "A shift or stretch factor in a formula.",
   band: "Ch 8",
   generate(rng) {
     if (rng() < 0.5) {
@@ -688,16 +692,17 @@ const powerFn: Pack = {
     const left = n % 2 === 0;
     if (rng() < 0.5) {
       return {
-        prompt: `As $x\\to\\infty$, $x^{${n}}\\to$? Enter inf or -inf.`,
+        prompt: `As $x\\to\\infty$, $x^{${n}}\\to$?`,
         accept: ["inf", "infty", "∞"],
         kind: "text",
+        hint: "Answer inf or -inf.",
       };
     }
     return {
-      prompt: `As $x\\to-\\infty$, $x^{${n}}\\to$? Enter inf or -inf.`,
+      prompt: `As $x\\to-\\infty$, $x^{${n}}\\to$?`,
       accept: left ? ["inf", "infty", "∞"] : ["-inf", "-infty", "-∞"],
       kind: "text",
-      hint: n % 2 === 0 ? "Even power: both ends go the same way." : "Odd power: opposite ends.",
+      hint: n % 2 === 0 ? "Answer inf or -inf. Even power: both ends go the same way." : "Answer inf or -inf. Odd power: opposite ends.",
     };
   },
 };
@@ -713,10 +718,10 @@ const sqrtFn: Pack = {
     if (rng() < 0.55) {
       const inside = h >= 0 ? `x-${h}` : `x+${-h}`;
       return {
-        prompt: `Domain of $\\sqrt{${inside}}$, interval notation.`,
+        prompt: `Domain of $\\sqrt{${inside}}$.`,
         accept: [`[${h},infty)`, `[${h}, ∞)`],
         kind: "interval",
-        hint: "The inside of a square root is at least 0.",
+        hint: "Interval notation. The inside of a square root is at least 0.",
       };
     }
     const t = pick(rng, [0, 1, 4, 9]);
@@ -748,7 +753,7 @@ const cubeRoot: Pack = {
     const inside = h >= 0 ? `x-${h}` : `x+${-h}`;
     const shift = k === 0 ? "" : k > 0 ? `+${k}` : `${k}`;
     return {
-      prompt: `Inflection point of $h(x)=\\sqrt[3]{${inside}}${shift}$. Enter the $x$-coordinate.`,
+      prompt: `$x$-coordinate of the inflection point of $h(x)=\\sqrt[3]{${inside}}${shift}$.`,
       accept: [String(h)],
       kind: "exact",
       hint: "The S-curve is centered at the horizontal shift.",
@@ -762,7 +767,19 @@ const piecewise: Pack = {
   blurb: "Evaluate a cases definition, or floor / ceiling.",
   band: "Ch 8",
   generate(rng) {
-    const mode = pick(rng, ["eval", "floor", "ceil", "cont"] as const);
+    const mode = pick(rng, ["eval", "floor", "ceil", "cont", "boxes"] as const);
+    if (mode === "boxes") {
+      const per = pick(rng, [4, 5, 6, 8]);
+      const extra = irand(rng, 1, per - 1);
+      const full = irand(rng, 2, 6);
+      const n = full * per + extra;
+      return {
+        prompt: `$${n}$ muffins, $${per}$ per box. How many boxes?`,
+        accept: [String(full + 1)],
+        kind: "exact",
+        hint: `$\\lceil ${n}/${per}\\rceil$. Any leftover still needs a box.`,
+      };
+    }
     if (mode === "floor") {
       const n = irand(rng, -4, 6);
       const fracPart = pick(rng, [0.2, 0.4, 0.7, 0.9]);
@@ -799,11 +816,11 @@ const piecewise: Pack = {
             [affine(m1, b1), `x<${c}`],
             [String(right), `x\\ge ${c}`],
           ],
-          `Continuous at $x=${c}$? Enter yes or no.`,
+          `Continuous at $x=${c}$?`,
         ),
         accept: agree ? ["yes", "y"] : ["no", "n"],
         kind: "text",
-        hint: "Compare the left piece at the breakpoint with the right piece.",
+        hint: "Yes or no. Compare the left piece at the breakpoint with the right piece.",
         explain: `Left value ${left}; right value ${right}.`,
       };
     }
@@ -851,7 +868,7 @@ const factorPoly: Pack = {
     if (rng() < 0.4) {
       const r = pick(rng, [2, 3, 4, 5]);
       return {
-        prompt: `Factor $x^3-${r ** 3}$. The linear factor is $(x-?)$.`,
+        prompt: `$x^3-${r ** 3}=(x-d)(\\cdots)$. $d=$`,
         accept: [String(r)],
         kind: "exact",
         hint: "$a^3-b^3=(a-b)(a^2+ab+b^2)$.",
@@ -861,9 +878,10 @@ const factorPoly: Pack = {
       const g = pick(rng, [2, 3, 4, 5, 6]);
       const n = irand(rng, 2, 4);
       return {
-        prompt: `GCF of $${g}x^{${n}}+${g * 2}x^{${n - 1}}$. Enter as ${g}x^k.`,
+        prompt: `GCF of $${g}x^{${n}}+${g * 2}x^{${n - 1}}$.`,
         accept: [`${g}x^${n - 1}`, `${g}x^{${n - 1}}`],
         kind: "text",
+        hint: `Write it as ${g}x^k.`,
       };
     }
     const r = irand(rng, -5, 4);
@@ -899,10 +917,10 @@ const rationalRoot: Pack = {
     const poly = `x^3${a === 0 ? "" : a > 0 ? `+${a}x^2` : `${a}x^2`}${b === 0 ? "" : b > 0 ? `+${b}x` : `${b}x`}${c === 0 ? "" : c > 0 ? `+${c}` : `${c}`}`;
     if (rng() < 0.5) {
       return {
-        prompt: `$p(x)=${poly}$. Is $x=${r}$ a root? Enter 1 or 0.`,
-        accept: ["1"],
-        kind: "exact",
-        hint: "The factor theorem: $p(r)=0$ iff $(x-r)$ divides $p$.",
+        prompt: `$p(x)=${poly}$. Is $x=${r}$ a root?`,
+        accept: ["1", "yes", "y"],
+        kind: "text",
+        hint: "Yes or no. $p(r)=0$ iff $(x-r)$ divides $p$.",
       };
     }
     const fake = pick(rng, [5, 6, 7, -5]);
@@ -925,7 +943,7 @@ const polyGraph: Pack = {
     const even = rng() < 0.5;
     const m = even ? 2 : 1;
     return {
-      prompt: `$p(x)=(x${r >= 0 ? `-${r}` : `+${-r}`})^{${m}}(x${s >= 0 ? `-${s}` : `+${-s}`})$. At $x=${r}$, does the graph cross or touch?`,
+      prompt: `$p(x)=(x${r >= 0 ? `-${r}` : `+${-r}`})^{${m}}(x${s >= 0 ? `-${s}` : `+${-s}`})$. Cross or touch at $x=${r}$?`,
       accept: [even ? "touch" : "cross"],
       kind: "text",
       hint: "Even multiplicity touches; odd crosses.",
@@ -951,10 +969,10 @@ const polyIneq: Pack = {
     else if (strict) interval = `(${r},${s})`;
     else interval = `[${r},${s}]`;
     return {
-      prompt: `Solve $(x${r >= 0 ? `-${r}` : `+${-r}`})(x${s >= 0 ? `-${s}` : `+${-s}`}) ${rel} 0$. Interval (use U for union).`,
+      prompt: `Solve $(x${r >= 0 ? `-${r}` : `+${-r}`})(x${s >= 0 ? `-${s}` : `+${-s}`}) ${rel} 0$.`,
       accept: [interval, interval.replace("U", "u")],
       kind: "interval",
-      hint: "Critical points split the line. Test a point in each interval.",
+      hint: "Interval notation; use U for a union. Test a point in each interval.",
     };
   },
 };
@@ -969,7 +987,7 @@ const rationalAdd: Pack = {
       const a = irand(rng, 1, 5);
       const b = irand(rng, 1, 5);
       return {
-        prompt: `$\\dfrac{${a}}{x}+\\dfrac{${b}}{x}$. Numerator of the single fraction (over $x$).`,
+        prompt: `$\\dfrac{${a}}{x}+\\dfrac{${b}}{x}=\\dfrac{?}{x}$. $?=$`,
         accept: [String(a + b)],
         kind: "exact",
       };
@@ -1005,10 +1023,10 @@ const rationalMul: Pack = {
     }
     const k = pick(rng, [2, 3, 4, 5]);
     return {
-      prompt: `$\\dfrac{x}{${k}}\\div\\dfrac{x}{${2 * k}}$ for $x\\ne 0$.`,
+      prompt: `$\\dfrac{x}{${k}}\\div\\dfrac{x}{${2 * k}}=$`,
       accept: ["2"],
       kind: "exact",
-      hint: "Multiply by the reciprocal.",
+      hint: "Multiply by the reciprocal. $x\\ne 0$.",
     };
   },
 };
@@ -1029,10 +1047,10 @@ const rationalIneq: Pack = {
     if (pos) interval = `(${c},infty)`;
     else interval = `(-infty,${c})`;
     return {
-      prompt: `Solve $\\dfrac{1}{x${c >= 0 ? `-${c}` : `+${-c}`}} ${rel} 0$. Interval.`,
+      prompt: `Solve $\\dfrac{1}{x${c >= 0 ? `-${c}` : `+${-c}`}} ${rel} 0$.`,
       accept: [interval, interval.replace("infty", "∞")],
       kind: "interval",
-      hint: "The pole is never included. Sign is constant on each side.",
+      hint: "Interval notation. The pole is never included.",
     };
   },
 };
@@ -1157,14 +1175,14 @@ const growth: Pack = {
       const a0 = pick(rng, [20, 50, 100, 200]);
       const t = irand(rng, 1, 4);
       return {
-        prompt: `$A=${a0}\\cdot 2^{t}$. $A$ when $t=${t}$.`,
+        prompt: `$A=${a0}\\cdot 2^{t}$. $A(${t})=$`,
         accept: [String(a0 * 2 ** t)],
         kind: "exact",
       };
     }
     const d = pick(rng, [3, 4, 5, 6, 7, 8]);
     return {
-      prompt: `Doubling time if $A=A_0\\cdot 2^{t/${d}}$. The time.`,
+      prompt: `Doubling time of $A=A_0\\cdot 2^{t/${d}}$.`,
       accept: [String(d)],
       kind: "exact",
       hint: "The exponent is $1$ when $t$ equals the denominator.",
@@ -1175,7 +1193,7 @@ const growth: Pack = {
 const circles: Pack = {
   id: "circles",
   title: "Circles",
-  blurb: "Center or radius from $(x-h)^2+(y-k)^2=r^2$.",
+  blurb: "Center or radius of $(x-h)^2+(y-k)^2=r^2$.",
   band: "Ch 9",
   generate(rng) {
     const r = irand(rng, 2, 9);
@@ -1185,13 +1203,13 @@ const circles: Pack = {
     const ky = k === 0 ? "y" : k > 0 ? `y-${k}` : `y+${-k}`;
     if (rng() < 0.5) {
       return {
-        prompt: `Radius of $(${hx})^2+(${ky})^2=${r * r}$.`,
+        prompt: `Radius of $(${hx})^2+(${ky})^2=${r * r}$?`,
         accept: [String(r)],
         kind: "exact",
       };
     }
     return {
-      prompt: `Center $x$-coordinate of $(${hx})^2+(${ky})^2=${r * r}$.`,
+      prompt: `Center $x$-coordinate of $(${hx})^2+(${ky})^2=${r * r}$?`,
       accept: [String(h)],
       kind: "exact",
       hint: "$(x-h)$ means the center's $x$ is $h$.",
@@ -1202,7 +1220,7 @@ const circles: Pack = {
 const parabolasConic: Pack = {
   id: "parabolas-conic",
   title: "Parabolas (conic)",
-  blurb: "Vertex or $p$ from $(x-h)^2=4p(y-k)$.",
+  blurb: "Vertex or $p$ in $(x-h)^2=4p(y-k)$.",
   band: "Ch 9",
   generate(rng) {
     const h = irand(rng, -4, 4);
@@ -1212,7 +1230,7 @@ const parabolasConic: Pack = {
     const yk = k === 0 ? "y" : k > 0 ? `y-${k}` : `y+${-k}`;
     if (rng() < 0.5) {
       return {
-        prompt: `Vertex $x$-coordinate of $(${hx})^2=${4 * p}(${yk})$.`,
+        prompt: `Vertex $x$-coordinate of $(${hx})^2=${4 * p}(${yk})$?`,
         accept: [String(h)],
         kind: "exact",
       };
@@ -1229,7 +1247,7 @@ const parabolasConic: Pack = {
 const ellipses: Pack = {
   id: "ellipses",
   title: "Ellipses",
-  blurb: "Read $a$ or $b$ from $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$.",
+  blurb: "$a$ or $b$ in $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$.",
   band: "Ch 9",
   generate(rng) {
     const a = irand(rng, 3, 8);
@@ -1239,7 +1257,7 @@ const ellipses: Pack = {
         prompt: `$\\dfrac{x^2}{${a * a}}+\\dfrac{y^2}{${b * b}}=1$. $a=$`,
         accept: [String(a)],
         kind: "exact",
-        hint: "For a horizontal major axis, $a$ is the larger denominator's square root.",
+        hint: "For a horizontal major axis, $a$ is the larger denominator’s square root.",
       };
     }
     return {
@@ -1253,7 +1271,7 @@ const ellipses: Pack = {
 const hyperbolas: Pack = {
   id: "hyperbolas",
   title: "Hyperbolas",
-  blurb: "From $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$: $a$, a vertex, or the asymptote slope $b/a$.",
+  blurb: "$a$, a vertex, or an asymptote slope for $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$.",
   band: "Ch 9",
   generate(rng) {
     const pair = pick(rng, [
@@ -1267,37 +1285,39 @@ const hyperbolas: Pack = {
     const a = pair[0];
     const b = pair[1];
     const eq = `\\dfrac{x^2}{${a * a}}-\\dfrac{y^2}{${b * b}}=1`;
+    const slope = frac(b, a);
+    const slopeAccept = [fmtF(slope), `${b}/${a}`].filter((v, i, arr) => arr.indexOf(v) === i);
     const mode = pick(rng, ["a", "b", "slope", "vertex"] as const);
     if (mode === "a") {
       return {
-        prompt: `$${eq}$. $a=$`,
+        prompt: `$a$ in $${eq}$?`,
         accept: [String(a)],
         kind: "exact",
-        hint: "$a^2$ sits under $x^2$ when the hyperbola opens left-right.",
+        hint: "$a^2$ is the denominator under $x^2$.",
       };
     }
     if (mode === "b") {
       return {
-        prompt: `$${eq}$. $b=$`,
+        prompt: `$b$ in $${eq}$?`,
         accept: [String(b)],
         kind: "exact",
+        hint: "$b^2$ is the denominator under $y^2$.",
       };
     }
     if (mode === "vertex") {
       return {
-        prompt: `$${eq}$. Right-hand vertex, $x$-coordinate.`,
+        prompt: `Right-hand vertex of $${eq}$. $x=$`,
         accept: [String(a)],
         kind: "exact",
         hint: "Vertices are $(\\pm a,0)$.",
       };
     }
-    const slope = frac(b, a);
     return {
-      prompt: `$${eq}$. Positive slope of an asymptote (that is $b/a$).`,
-      accept: [fmtF(slope)],
+      prompt: `Positive slope of an asymptote of $${eq}$.`,
+      accept: slopeAccept,
       kind: "exact",
-      hint: "Asymptotes of $\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$ are $y=\\pm\\frac{b}{a}x$.",
-      explain: `$a=${a}$, $b=${b}$, so $b/a=${fmtF(slope)}$.`,
+      hint: `$a=${a}$, $b=${b}$. Asymptotes are $y=\\pm\\dfrac{b}{a}x$.`,
+      explain: `$\\dfrac{b}{a}=\\dfrac{${b}}{${a}}=${fmtF(slope)}$.`,
     };
   },
 };
@@ -1305,7 +1325,7 @@ const hyperbolas: Pack = {
 const conics: Pack = {
   id: "conics",
   title: "Conics (mixed)",
-  blurb: "Read $r$, $a$, or an asymptote slope from standard form.",
+  blurb: "$r$, $a$, or an asymptote slope in standard form.",
   band: "Ch 9",
   generate(rng) {
     return pick(rng, [circles, ellipses, hyperbolas]).generate(rng);
